@@ -1,480 +1,114 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ghost3379 — ESP32 &amp; Electronics Maker</title>
-  <style>
-    :root {
-      --bg: #0f1419;
-      --surface: #171e26;
-      --border: #26313d;
-      --text: #e6edf3;
-      --muted: #8b9bb0;
-      --accent: #3ddc97;
-      --amber: #f5b942;
-      --blue: #58a6ff;
-      --radius: 10px;
-      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: var(--sans);
-      background-color: var(--bg);
-      background-image: radial-gradient(rgba(61, 220, 151, 0.08) 1px, transparent 1px);
-      background-size: 24px 24px;
-      color: var(--text);
-      line-height: 1.6;
-    }
-
-    a {
-      color: var(--accent);
-      text-decoration: none;
-    }
-
-    a:hover {
-      text-decoration: underline;
-    }
-
-    .container {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 0 1.25rem;
-    }
-
-    /* Header */
-    header {
-      border-bottom: 1px solid var(--border);
-      background: rgba(15, 20, 25, 0.85);
-      backdrop-filter: blur(8px);
-      position: sticky;
-      top: 0;
-      z-index: 10;
-    }
-
-    .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 1rem 0;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.6rem;
-      font-family: var(--mono);
-      font-weight: 700;
-      color: var(--text);
-      font-size: 1.05rem;
-    }
-
-    .brand:hover {
-      text-decoration: none;
-    }
-
-    .led {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 10px var(--accent);
-      animation: blink 2.4s ease-in-out infinite;
-    }
-
-    @keyframes blink {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.35; }
-    }
-
-    nav ul {
-      list-style: none;
-      display: flex;
-      gap: 1.25rem;
-      font-size: 0.95rem;
-    }
-
-    nav a {
-      color: var(--muted);
-    }
-
-    nav a:hover {
-      color: var(--text);
-      text-decoration: none;
-    }
-
-    /* Hero */
-    .hero {
-      padding: 4.5rem 0 3.5rem;
-    }
-
-    .eyebrow {
-      font-family: var(--mono);
-      font-size: 0.85rem;
-      color: var(--accent);
-      margin-bottom: 0.75rem;
-    }
-
-    h1 {
-      font-size: clamp(2rem, 5vw, 3rem);
-      line-height: 1.15;
-      margin-bottom: 1rem;
-      letter-spacing: -0.02em;
-    }
-
-    .hero p {
-      color: var(--muted);
-      max-width: 60ch;
-      font-size: 1.08rem;
-      margin-bottom: 1.75rem;
-    }
-
-    .actions {
-      display: flex;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      display: inline-block;
-      padding: 0.65rem 1.2rem;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 0.95rem;
-      border: 1px solid var(--border);
-      transition: transform 0.15s ease, border-color 0.15s ease;
-    }
-
-    .btn:hover {
-      text-decoration: none;
-      transform: translateY(-1px);
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #0b1215;
-      border-color: var(--accent);
-    }
-
-    .btn-secondary {
-      background: var(--surface);
-      color: var(--text);
-    }
-
-    .btn-secondary:hover {
-      border-color: var(--accent);
-    }
-
-    /* Sections */
-    section {
-      padding: 2.75rem 0;
-      border-top: 1px solid var(--border);
-    }
-
-    h2 {
-      font-size: 1.45rem;
-      margin-bottom: 0.4rem;
-    }
-
-    .section-subtitle {
-      color: var(--muted);
-      margin-bottom: 1.75rem;
-      font-size: 0.96rem;
-    }
-
-    /* Project Grid */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 1.15rem;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.25rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-    }
-
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .card h3 {
-      font-size: 1.1rem;
-    }
-
-    .card p {
-      color: var(--muted);
-      font-size: 0.93rem;
-      flex: 1;
-    }
-
-    .badge {
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      padding: 0.2rem 0.55rem;
-      border-radius: 999px;
-      border: 1px solid currentColor;
-      white-space: nowrap;
-    }
-
-    .badge-done { color: var(--accent); }
-    .badge-wip { color: var(--amber); }
-    .badge-idea { color: var(--blue); }
-
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-      margin-top: 0.25rem;
-    }
-
-    .tag {
-      font-family: var(--mono);
-      font-size: 0.75rem;
-      color: var(--muted);
-      background: var(--bg);
-      border: 1px solid var(--border);
-      padding: 0.15rem 0.5rem;
-      border-radius: 6px;
-    }
-
-    /* Workbench */
-    .toolkit {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 0.85rem;
-    }
-
-    .tool-item {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 0.95rem 1.1rem;
-    }
-
-    .tool-item strong {
-      display: block;
-      font-size: 0.95rem;
-      margin-bottom: 0.2rem;
-    }
-
-    .tool-item span {
-      color: var(--muted);
-      font-size: 0.86rem;
-    }
-
-    /* Learning Log */
-    .log-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.85rem;
-    }
-
-    .log-list li {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--accent);
-      border-radius: 6px;
-      padding: 0.85rem 1.1rem;
-      display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
-      align-items: baseline;
-    }
-
-    .log-date {
-      font-family: var(--mono);
-      font-size: 0.82rem;
-      color: var(--accent);
-      min-width: 90px;
-    }
-
-    .log-text {
-      color: var(--text);
-      font-size: 0.94rem;
-    }
-
-    /* Footer */
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 2rem 0 3rem;
-      margin-top: 1rem;
-      color: var(--muted);
-      font-size: 0.88rem;
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-    }
-  </style>
+  <title>Ghost3379</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
 </head>
+
 <body>
   <header>
-    <div class="container nav">
-      <a class="brand" href="#">
-        <span class="led" aria-hidden="true"></span>
-        <span>Ghost3379</span>
+    <div class="wrap nav">
+      <a class="brand" href="https://github.com/Ghost3379" target="_blank" rel="noopener noreferrer">
+        <span class="brand-title">Ghost<span class="accent-orange">3379</span></span>
+        <span class="brand-sub">BUILD BOLD<span class="accent-orange">.</span></span>
       </a>
-      <nav aria-label="Main navigation">
-        <ul>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#workbench">Workbench</a></li>
-          <li><a href="#log">Build Log</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
+      <nav class="nav-actions" aria-label="Main">
+        <a class="nav-link is-active" href="#home" data-route="home" aria-current="page">Home</a>
+        <a class="nav-link" href="#nx-series" data-route="nx-series">NX-Series</a>
+        <a class="nav-link" href="#other-stuff" data-route="other-stuff">Other Stuff</a>
+        <a class="nav-link" href="#about" data-route="about">About</a>
+        <span class="nav-indicator" aria-hidden="true"></span>
       </nav>
     </div>
   </header>
 
-  <main class="container">
-    <section class="hero" style="border-top: none;">
-      <p class="eyebrow">// ESP32 &amp; DIY ELECTRONICS</p>
-      <h1>Build stuff, break circuits, learn along the way.</h1>
-      <p>
-        Hi! I'm Ghost3379 — a newcomer electronics maker tinkering with ESP32
-        microcontrollers, sensors, LEDs, and breadboards. This site is my
-        digital notebook for small hardware experiments and lessons learned.
-      </p>
-      <div class="actions">
-        <a class="btn btn-primary" href="#projects">Explore Projects</a>
-        <a class="btn btn-secondary" href="https://github.com/Ghost3379" target="_blank" rel="noopener">GitHub Profile</a>
-      </div>
-    </section>
-
-    <section id="projects">
-      <h2>Projects</h2>
-      <p class="section-subtitle">Small, hands-on builds as I learn microcontrollers and embedded code.</p>
-
-      <div class="grid">
-        <article class="card">
-          <div class="card-top">
-            <h3>Wi-Fi Blink Controller</h3>
-            <span class="badge badge-done">Working</span>
-          </div>
-          <p>
-            My first ESP32 build: a tiny web server running directly on the board
-            to toggle an onboard LED and a breadboard RGB LED from my phone.
-          </p>
-          <div class="tags">
-            <span class="tag">ESP32</span>
-            <span class="tag">Wi-Fi</span>
-            <span class="tag">Arduino C++</span>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-top">
-            <h3>Desk Weather Station</h3>
-            <span class="badge badge-wip">In Progress</span>
-          </div>
-          <p>
-            Reading room temperature and humidity with a BME280 sensor and
-            showing live readings on a 0.96&quot; I2C OLED screen.
-          </p>
-          <div class="tags">
-            <span class="tag">ESP32-C3</span>
-            <span class="tag">BME280</span>
-            <span class="tag">I2C OLED</span>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-top">
-            <h3>Plant Soil Monitor</h3>
-            <span class="badge badge-idea">Planned</span>
-          </div>
-          <p>
-            Battery-powered capacitive soil moisture sensor using ESP32 deep
-            sleep to send a notification when my desk plant needs water.
-          </p>
-          <div class="tags">
-            <span class="tag">Deep Sleep</span>
-            <span class="tag">ADC</span>
-            <span class="tag">MQTT</span>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section id="workbench">
-      <h2>My Workbench</h2>
-      <p class="section-subtitle">The starter hardware and tools currently sitting on my desk.</p>
-
-      <div class="toolkit">
-        <div class="tool-item">
-          <strong>ESP32 DevKit &amp; C3</strong>
-          <span>Wi-Fi + BLE boards for quick prototyping</span>
+  <main class="wrap page-main">
+    <section class="view is-active" data-view="home" data-title="Ghost3379">
+      <div class="hero">
+        <div class="hero-copy">
+          <span class="hero-bar" aria-hidden="true"></span>
+          <h1 class="hero-headline">
+            Independent electronics, designed in Switzerland<span class="accent-orange">.</span>
+          </h1>
         </div>
-        <div class="tool-item">
-          <strong>Breadboards &amp; Jumpers</strong>
-          <span>Solderless circuit testing &amp; LED resistors</span>
-        </div>
-        <div class="tool-item">
-          <strong>Digital Multimeter</strong>
-          <span>Checking continuity, 3.3V rails &amp; resistor values</span>
-        </div>
-        <div class="tool-item">
-          <strong>Arduino IDE / MicroPython</strong>
-          <span>Flashing sketches and watching the serial monitor</span>
+        <div class="hero-visual">
+          <!-- Hardware showcase goes here -->
         </div>
       </div>
     </section>
 
-    <section id="log">
-      <h2>Learning Log</h2>
-      <p class="section-subtitle">Quick notes from recent tinkering sessions.</p>
-
-      <ul class="log-list">
-        <li>
-          <span class="log-date">Entry #03</span>
-          <span class="log-text">Learned why ESP32 GPIO pins are 3.3V logic and added a voltage divider before connecting a 5V sensor.</span>
-        </li>
-        <li>
-          <span class="log-date">Entry #02</span>
-          <span class="log-text">Got I2C scanning working and found the OLED display at address <code>0x3C</code>.</span>
-        </li>
-        <li>
-          <span class="log-date">Entry #01</span>
-          <span class="log-text">Installed the USB-to-serial driver, flashed Blink, and launched this GitHub Pages site.</span>
-        </li>
-      </ul>
+    <section class="view" data-view="nx-series" data-title="NX-Series | Ghost3379">
+      <h1 class="page-title">NX-Series<span class="accent-orange">.</span></h1>
     </section>
 
-    <section id="contact">
-      <h2>Say Hello</h2>
-      <p class="section-subtitle">
-        Always happy to trade beginner tips, wiring diagrams, or project ideas.
-        Find my code and experiments on
-        <a href="https://github.com/Ghost3379" target="_blank" rel="noopener">github.com/Ghost3379</a>.
-      </p>
+    <section class="view" data-view="other-stuff" data-title="Other Stuff | Ghost3379">
+      <h1 class="page-title">Other Stuff<span class="accent-orange">.</span></h1>
+    </section>
+
+    <section class="view" data-view="about" data-title="About | Ghost3379">
+      <div class="about-layout">
+        <div class="about-main">
+          <span class="hero-bar" aria-hidden="true"></span>
+          <h1 class="page-title">About<span class="accent-orange">.</span></h1>
+          <div class="prose">
+            <p>
+              I'm Nic, an electronics technician from Switzerland. I build whatever
+              catches my interest, or take ideas I see and push them further. A good
+              example is building my own <span class="text-hi">NX-ISD</span> after
+              seeing the CircuitMess Artemis watch.
+            </p>
+            <p>
+              Most of my hardware starts from a simple annoyance. I hate wiring five
+              breakout boards together just to run a single prop, so I designed
+              <span class="text-hi">NX-Edge</span> to see how much practical, flexible
+              hardware I can fit onto an M.2 2260 board. Alongside hardware, I also
+              write embedded firmware and small tools to speed up my workflow or fix
+              annoying problems, like <span class="text-hi">nicis-toolbox</span>.
+            </p>
+            <p>
+              Outside of electronics, I've been into cosplay since 2023, mostly
+              evolving my 2022 Batsuit and planning future builds. I keep things
+              honest and open here: what works, what breaks, and what I learn along
+              the way.
+            </p>
+          </div>
+        </div>
+
+        <aside class="facts" aria-label="Quick facts">
+          <div class="fact-row">
+            <span class="fact-key">Name</span>
+            <span class="fact-val">Nic</span>
+          </div>
+          <div class="fact-row">
+            <span class="fact-key">Based in</span>
+            <span class="fact-val">Switzerland</span>
+          </div>
+          <div class="fact-row">
+            <span class="fact-key">Trade</span>
+            <span class="fact-val">Electronics Technician (Swiss EFZ)</span>
+          </div>
+          <div class="fact-row">
+            <span class="fact-key">Focus</span>
+            <span class="fact-val">Custom PCBs, embedded software, tools, cosplay</span>
+          </div>
+          <div class="fact-row">
+            <span class="fact-key">GitHub</span>
+            <a class="fact-val" href="https://github.com/Ghost3379" target="_blank" rel="noopener noreferrer">github.com/Ghost3379</a>
+          </div>
+        </aside>
+      </div>
     </section>
   </main>
 
-  <footer class="container">
-    <span>&copy; 2026 Ghost3379 &mdash; Built with plain HTML &amp; CSS.</span>
-    <span>Powered by caffeine &amp; 3.3V logic.</span>
-  </footer>
+  <script src="app.js"></script>
 </body>
+
 </html>
