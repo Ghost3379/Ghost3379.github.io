@@ -34,31 +34,187 @@
     </div>
   </header>
 
-  <main class="wrap page-main">
+  <main class="page-main">
     <section class="view is-active" data-view="home" data-title="Ghost3379">
-      <div class="hero">
-        <div class="hero-copy">
-          <span class="hero-bar" aria-hidden="true"></span>
-          <h1 class="hero-headline">
-            Independent electronics, designed in Switzerland<span class="accent-orange">.</span>
-          </h1>
+      <div class="hero-band">
+        <div class="wrap hero">
+          <div class="hero-copy">
+            <span class="hero-bar" aria-hidden="true"></span>
+            <h1 class="hero-headline">
+              Independent electronics, designed in Switzerland<span class="accent-orange">.</span>
+            </h1>
+          </div>
+          <div class="hero-visual">
+            <div class="hero-showcase" aria-label="Featured projects">
+              <div class="showcase-viewport">
+                <div class="showcase-track">
+                  <article class="showcase-slide" data-slide="0">
+                    <span class="showcase-series">NX-Series</span>
+                    <h2 class="showcase-title">NX-Edge</h2>
+                    <div class="showcase-media">
+                      <img src="assets/images/nx-edge-top.png" alt="NX-Edge top PCB render" />
+                    </div>
+                    <p class="showcase-caption">M.2 2260 modular hardware for props and embedded builds.</p>
+                  </article>
+
+                  <article class="showcase-slide" data-slide="1">
+                    <span class="showcase-series">NX-Series</span>
+                    <h2 class="showcase-title">NX-ISD</h2>
+                    <div class="showcase-media">
+                      <img src="assets/images/nx-isd-top.png" alt="NX-ISD top PCB render" />
+                    </div>
+                    <p class="showcase-caption">Custom smart watch PCB pushing the Artemis concept further.</p>
+                  </article>
+
+                  <article class="showcase-slide" data-slide="2">
+                    <span class="showcase-series">Tool</span>
+                    <h2 class="showcase-title">Pad-Avan</h2>
+                    <div class="showcase-media showcase-specs">
+                      <span>ESP32-S3</span>
+                      <span>6 Buttons &middot; 2 Encoders</span>
+                      <span>128&times;32 OLED &middot; Avalonia App</span>
+                    </div>
+                    <p class="showcase-caption">Customizable macro pad with live desktop layer configuration.</p>
+                  </article>
+                </div>
+              </div>
+
+              <div class="showcase-controls">
+                <div class="showcase-tabs" role="tablist" aria-label="Select featured project">
+                  <button class="showcase-tab is-active" type="button" role="tab" aria-selected="true" data-slide-to="0">NX-Edge</button>
+                  <button class="showcase-tab" type="button" role="tab" aria-selected="false" data-slide-to="1">NX-ISD</button>
+                  <button class="showcase-tab" type="button" role="tab" aria-selected="false" data-slide-to="2">Pad-Avan</button>
+                  <span class="showcase-indicator" aria-hidden="true"></span>
+                </div>
+                <button class="showcase-toggle" type="button" aria-label="Pause auto-scroll" title="Pause">II</button>
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="hero-visual">
-          <!-- Hardware showcase goes here -->
+      </div>
+
+      <section class="home-section band-tinted">
+        <div class="wrap">
+          <div class="section-header">
+            <div>
+              <span class="section-kicker">Hardware</span>
+              <h2 class="section-title">NX-Series<span class="accent-orange">.</span></h2>
+            </div>
+            <a class="section-action" href="#nx-series" data-route-link="nx-series">Explore NX-Series &rarr;</a>
+          </div>
+
+          <div class="card-grid">
+            <article class="item-card">
+              <div class="item-visual">
+                <img src="assets/images/nx-edge-top.png" alt="NX-Edge top PCB render" loading="lazy" />
+              </div>
+              <h3 class="item-name">NX-Edge</h3>
+              <p class="item-desc">
+                M.2 2260 custom board packing practical, reusable hardware for props and embedded projects.
+              </p>
+              <div class="item-links">
+                <a href="#nx-series" data-route-link="nx-series">Details &rarr;</a>
+                <a href="https://github.com/Ghost3379/NX-Edge" target="_blank" rel="noopener noreferrer">GitHub &rarr;</a>
+              </div>
+            </article>
+
+            <article class="item-card">
+              <div class="item-visual">
+                <img src="assets/images/nx-isd-top.png" alt="NX-ISD top PCB render" loading="lazy" />
+              </div>
+              <h3 class="item-name">NX-ISD</h3>
+              <p class="item-desc">
+                My own take on a smart watch platform, inspired by pushing the CircuitMess Artemis concept further.
+              </p>
+              <div class="item-links">
+                <a href="#nx-series" data-route-link="nx-series">Details &rarr;</a>
+                <a href="https://github.com/Ghost3379/NX-ISD" target="_blank" rel="noopener noreferrer">GitHub &rarr;</a>
+              </div>
+            </article>
+          </div>
         </div>
+      </section>
+
+      <section class="home-section">
+        <div class="wrap">
+          <div class="section-header">
+            <div>
+              <span class="section-kicker">In Development</span>
+              <h2 class="section-title">Currently under the multimeter<span class="accent-orange">.</span></h2>
+            </div>
+          </div>
+
+          <div class="spotlight">
+            <div class="spotlight-media">
+              <img src="assets/images/nx-edge-top.png" alt="NX-Edge M.2 2260 board render" loading="lazy" />
+            </div>
+            <div class="spotlight-body">
+              <h3>NX-Edge</h3>
+              <p>
+                Built to stop chaining five separate breakout boards for a single prop.
+                Seeing how much flexible hardware fits cleanly onto an M.2 2260 form factor.
+              </p>
+              <div class="item-links">
+                <a href="#nx-series" data-route-link="nx-series">View in NX-Series &rarr;</a>
+                <a href="https://github.com/Ghost3379/NX-Edge" target="_blank" rel="noopener noreferrer">GitHub &rarr;</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="home-section band-tinted">
+        <div class="wrap">
+          <div class="section-header">
+            <div>
+              <span class="section-kicker">Utilities</span>
+              <h2 class="section-title">Tools ready to use<span class="accent-orange">.</span></h2>
+            </div>
+            <a class="section-action" href="#other-stuff" data-route-link="other-stuff">More in Other Stuff &rarr;</a>
+          </div>
+
+          <div class="card-grid">
+            <article class="item-card">
+              <h3 class="item-name">Pad-Avan</h3>
+              <p class="item-desc">
+                Customizable ESP32-S3 macro pad with 6 buttons, 2 rotary encoders, OLED display, and an Avalonia desktop configurator.
+              </p>
+              <div class="item-links">
+                <a href="#other-stuff" data-route-link="other-stuff">Details &rarr;</a>
+                <a href="https://github.com/Ghost3379/Pad-Avan" target="_blank" rel="noopener noreferrer">GitHub &rarr;</a>
+              </div>
+            </article>
+
+            <article class="item-card">
+              <h3 class="item-name">nicis-toolbox</h3>
+              <p class="item-desc">
+                Small workflow tools built to solve annoying everyday problems.
+              </p>
+              <div class="item-links">
+                <a href="#other-stuff" data-route-link="other-stuff">Details &rarr;</a>
+                <a href="https://github.com/Ghost3379/nicis-toolbox" target="_blank" rel="noopener noreferrer">GitHub &rarr;</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <section class="view sub-view" data-view="nx-series" data-title="NX-Series | Ghost3379">
+      <div class="wrap">
+        <h1 class="page-title">NX-Series<span class="accent-orange">.</span></h1>
       </div>
     </section>
 
-    <section class="view" data-view="nx-series" data-title="NX-Series | Ghost3379">
-      <h1 class="page-title">NX-Series<span class="accent-orange">.</span></h1>
+    <section class="view sub-view" data-view="other-stuff" data-title="Other Stuff | Ghost3379">
+      <div class="wrap">
+        <h1 class="page-title">Other Stuff<span class="accent-orange">.</span></h1>
+      </div>
     </section>
 
-    <section class="view" data-view="other-stuff" data-title="Other Stuff | Ghost3379">
-      <h1 class="page-title">Other Stuff<span class="accent-orange">.</span></h1>
-    </section>
-
-    <section class="view" data-view="about" data-title="About | Ghost3379">
-      <div class="about-layout">
+    <section class="view sub-view" data-view="about" data-title="About | Ghost3379">
+      <div class="wrap">
+        <div class="about-layout">
         <div class="about-main">
           <span class="hero-bar" aria-hidden="true"></span>
           <h1 class="page-title">About<span class="accent-orange">.</span></h1>
@@ -113,9 +269,37 @@
             <a class="fact-val" href="https://github.com/Ghost3379" target="_blank" rel="noopener noreferrer">github.com/Ghost3379</a>
           </div>
         </aside>
+        </div>
       </div>
     </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="footer-brand" href="#home" data-route-link="home">
+        <img src="assets/logo.svg" alt="" width="22" height="22" />
+        <span>Ghost<span class="accent-orange">3379</span></span>
+      </a>
+
+      <nav class="footer-links" aria-label="Footer">
+        <a href="#home" data-route-link="home">Home</a>
+        <a href="#nx-series" data-route-link="nx-series">NX-Series</a>
+        <a href="#other-stuff" data-route-link="other-stuff">Other Stuff</a>
+        <a href="#about" data-route-link="about">About</a>
+        <a href="https://github.com/Ghost3379" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+
+      <div class="footer-right">
+        <span>&copy; 2026 Ghost3379</span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="to-top" type="button" aria-label="Back to top">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path d="M3.5 10L8 5.5L12.5 10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
 
   <script src="app.js"></script>
 </body>

@@ -71,8 +71,129 @@
       } else {
         setRoute(route);
       }
+      window.scrollTo({ top: 0, behavior: "smooth" });
     });
   });
+
+  // In-page & footer links that switch views smoothly
+  document.querySelectorAll("[data-route-link]").forEach((el) => {
+    el.addEventListener("click", (event) => {
+      event.preventDefault();
+      const route = el.dataset.routeLink;
+      if (window.location.hash !== `#${route}`) {
+        window.location.hash = route;
+      } else {
+        setRoute(route);
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  });
+
+  const toTopBtn = document.querySelector(".to-top");
+  if (toTopBtn) {
+    const toggleToTop = () => {
+      toTopBtn.classList.toggle("is-visible", window.scrollY > 240);
+    };
+
+    window.addEventListener("scroll", toggleToTop, { passive: true });
+    toggleToTop();
+
+    toTopBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+
+  // Hero featured project switcher (smooth horizontal slide + sliding orange tab indicator)
+  const showcase = document.querySelector(".hero-showcase");
+  if (showcase) {
+    const track = showcase.querySelector(".showcase-track");
+    const slides = Array.from(showcase.querySelectorAll(".showcase-slide"));
+    const tabs = Array.from(showcase.querySelectorAll(".showcase-tab"));
+    const tabIndicator = showcase.querySelector(".showcase-indicator");
+    const toggleBtn = showcase.querySelector(".showcase-toggle");
+    let current = 0;
+    let paused = false;
+    let timer = null;
+
+    function moveShowcaseIndicator(activeTab, animate = true) {
+      if (!activeTab || !tabIndicator) return;
+      const inset = 8;
+      const x = activeTab.offsetLeft + inset;
+      const width = Math.max(0, activeTab.offsetWidth - inset * 2);
+      const top = activeTab.offsetTop + activeTab.offsetHeight - 2;
+
+      if (!animate) tabIndicator.classList.remove("is-ready");
+      tabIndicator.style.transform = `translate3d(${x}px, 0, 0)`;
+      tabIndicator.style.width = `${width}px`;
+      tabIndicator.style.top = `${top}px`;
+
+      if (!animate) {
+        void tabIndicator.offsetWidth;
+        tabIndicator.classList.add("is-ready");
+      }
+    }
+
+    function showSlide(index, { animateIndicator = true } = {}) {
+      current = (index + slides.length) % slides.length;
+      if (track) {
+        track.style.transform = `translate3d(-${current * 100}%, 0, 0)`;
+      }
+      tabs.forEach((t, i) => {
+        const active = i === current;
+        t.classList.toggle("is-active", active);
+        t.setAttribute("aria-selected", active ? "true" : "false");
+      });
+      moveShowcaseIndicator(tabs[current], animateIndicator);
+    }
+
+    function startTimer() {
+      stopTimer();
+      if (!paused) {
+        timer = window.setInterval(() => showSlide(current + 1), 5000);
+      }
+    }
+
+    function stopTimer() {
+      if (timer !== null) {
+        window.clearInterval(timer);
+        timer = null;
+      }
+    }
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        showSlide(Number(tab.dataset.slideTo));
+        startTimer();
+      });
+    });
+
+    if (toggleBtn) {
+      toggleBtn.addEventListener("click", () => {
+        paused = !paused;
+        toggleBtn.textContent = paused ? ">" : "II";
+        toggleBtn.setAttribute("aria-label", paused ? "Resume auto-scroll" : "Pause auto-scroll");
+        toggleBtn.title = paused ? "Play" : "Pause";
+        if (paused) stopTimer();
+        else startTimer();
+      });
+    }
+
+    window.addEventListener("resize", () => {
+      moveShowcaseIndicator(tabs[current], false);
+    });
+
+    window.addEventListener("hashchange", () => {
+      if (getRouteFromHash() === "home") {
+        requestAnimationFrame(() => moveShowcaseIndicator(tabs[current], false));
+      }
+    });
+
+    showSlide(0, { animateIndicator: false });
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => moveShowcaseIndicator(tabs[current], false));
+    }
+    startTimer();
+  }
 
   window.addEventListener("hashchange", () => {
     setRoute(getRouteFromHash(), { animateIndicator: true });
