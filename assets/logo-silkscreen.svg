@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <mask id="silkscreen-cutouts">
+      <rect width="64" height="64" fill="#ffffff"/>
+      <path d="M32 34L29 41H35L32 34Z" fill="#000000"/>
+      <path d="M16 23L28 27L26 33L18 31L16 23Z" fill="#000000"/>
+      <path d="M48 23L36 27L38 33L46 31L48 23Z" fill="#000000"/>
+      <path d="M55 19H48L43 14" stroke="#000000" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"/>
+      <circle cx="43" cy="14" r="2" fill="#000000"/>
+    </mask>
+  </defs>
+  <path mask="url(#silkscreen-cutouts)" d="M20 6H44L54 16V34L46 42L44 54L41 56V47H38V58H34V47H30V58H26V47H23V56L20 54L18 42L10 34V16L20 6Z" fill="#000000"/>
+</svg>

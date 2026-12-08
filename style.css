@@ -76,11 +76,29 @@ header {
 
 .brand {
   display: inline-flex;
-  flex-direction: column;
-  gap: 0.15rem;
+  align-items: center;
+  gap: 0.7rem;
   font-family: var(--mono);
   color: var(--text);
   line-height: 1.1;
+}
+
+.brand-logo {
+  display: block;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  transition: transform 0.2s var(--ease);
+}
+
+.brand-text {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.brand:hover .brand-logo {
+  transform: translateY(-1px);
 }
 
 .brand-title {
