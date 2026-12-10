@@ -1,10 +1,13 @@
 (() => {
   const nav = document.querySelector(".nav-actions");
-  const links = Array.from(document.querySelectorAll(".nav-link[data-route]"));
+  const navItems = Array.from(document.querySelectorAll(".nav-link[data-route], .nav-link[data-route-group]"));
+  const subLinks = Array.from(document.querySelectorAll(".nav-dropdown-item[data-subroute]"));
+  const dropdown = document.querySelector("[data-dropdown]");
+  const dropdownTrigger = dropdown ? dropdown.querySelector(".nav-dropdown-trigger") : null;
   const views = Array.from(document.querySelectorAll(".view[data-view]"));
   const indicator = document.querySelector(".nav-indicator");
 
-  if (!nav || !links.length || !views.length || !indicator) return;
+  if (!nav || !navItems.length || !views.length || !indicator) return;
 
   const validRoutes = new Set(views.map((v) => v.dataset.view));
 
@@ -13,13 +16,21 @@
     return validRoutes.has(hash) ? hash : "home";
   }
 
-  function moveIndicator(activeLink, animate = true) {
-    if (!activeLink) return;
+  function closeDropdown() {
+    if (!dropdown || !dropdownTrigger) return;
+    dropdown.classList.remove("is-open");
+    dropdownTrigger.setAttribute("aria-expanded", "false");
+  }
 
-    const inset = 12; // aligns cleanly under the text inside the pill
-    const x = activeLink.offsetLeft + inset;
-    const width = Math.max(0, activeLink.offsetWidth - inset * 2);
-    const top = activeLink.offsetTop + activeLink.offsetHeight - 2;
+  function moveIndicator(activeEl, animate = true) {
+    if (!activeEl) return;
+
+    const navRect = nav.getBoundingClientRect();
+    const elRect = activeEl.getBoundingClientRect();
+    const inset = 12;
+    const x = elRect.left - navRect.left + inset;
+    const width = Math.max(0, elRect.width - inset * 2);
+    const top = elRect.bottom - navRect.top - 2;
 
     if (!animate) {
       indicator.classList.remove("is-ready");
@@ -30,25 +41,45 @@
     indicator.style.top = `${top}px`;
 
     if (!animate) {
-      // Force layout, then enable smooth transitions for future moves
       void indicator.offsetWidth;
       indicator.classList.add("is-ready");
     }
   }
 
+  function navigateTo(route) {
+    if (window.location.hash !== `#${route}`) {
+      window.location.hash = route;
+    } else {
+      setRoute(route);
+    }
+    closeDropdown();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
   function setRoute(route, { animateIndicator = true } = {}) {
     const targetRoute = validRoutes.has(route) ? route : "home";
-    let activeLink = null;
+    const activeView = views.find((v) => v.dataset.view === targetRoute);
+    const activeGroup = activeView ? activeView.dataset.navGroup : null;
+    let activeNavEl = null;
 
-    links.forEach((link) => {
-      const isMatch = link.dataset.route === targetRoute;
-      link.classList.toggle("is-active", isMatch);
+    navItems.forEach((item) => {
+      const isDirect = item.dataset.route === targetRoute;
+      const isGroup = activeGroup && item.dataset.routeGroup === activeGroup;
+      const isMatch = Boolean(isDirect || isGroup);
+      item.classList.toggle("is-active", isMatch);
       if (isMatch) {
-        link.setAttribute("aria-current", "page");
-        activeLink = link;
+        item.setAttribute("aria-current", "page");
+        activeNavEl = item;
       } else {
-        link.removeAttribute("aria-current");
+        item.removeAttribute("aria-current");
       }
+    });
+
+    subLinks.forEach((link) => {
+      const isMatch = link.dataset.subroute === targetRoute;
+      link.classList.toggle("is-active", isMatch);
+      if (isMatch) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
     });
 
     views.forEach((view) => {
@@ -59,19 +90,41 @@
       }
     });
 
-    moveIndicator(activeLink, animateIndicator);
+    moveIndicator(activeNavEl, animateIndicator);
   }
 
-  links.forEach((link) => {
+  navItems.forEach((item) => {
+    if (item.dataset.route) {
+      item.addEventListener("click", (event) => {
+        event.preventDefault();
+        navigateTo(item.dataset.route);
+      });
+    }
+  });
+
+  if (dropdown && dropdownTrigger) {
+    dropdownTrigger.addEventListener("click", (event) => {
+      event.stopPropagation();
+      const willOpen = !dropdown.classList.contains("is-open");
+      dropdown.classList.toggle("is-open", willOpen);
+      dropdownTrigger.setAttribute("aria-expanded", willOpen ? "true" : "false");
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!dropdown.contains(event.target)) {
+        closeDropdown();
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") closeDropdown();
+    });
+  }
+
+  subLinks.forEach((link) => {
     link.addEventListener("click", (event) => {
       event.preventDefault();
-      const route = link.dataset.route;
-      if (window.location.hash !== `#${route}`) {
-        window.location.hash = route;
-      } else {
-        setRoute(route);
-      }
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      navigateTo(link.dataset.subroute);
     });
   });
 
@@ -79,13 +132,7 @@
   document.querySelectorAll("[data-route-link]").forEach((el) => {
     el.addEventListener("click", (event) => {
       event.preventDefault();
-      const route = el.dataset.routeLink;
-      if (window.location.hash !== `#${route}`) {
-        window.location.hash = route;
-      } else {
-        setRoute(route);
-      }
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      navigateTo(el.dataset.routeLink);
     });
   });
 
