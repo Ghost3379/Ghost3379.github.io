@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NX-ISD | Ghost3379</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="../style.css" />
+</head>
+
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="https://github.com/Ghost3379" target="_blank" rel="noopener noreferrer">
+        <img class="brand-logo" src="../assets/logo.svg" alt="" width="36" height="36" />
+        <span class="brand-text">
+          <span class="brand-title">Ghost<span class="accent-orange">3379</span></span>
+          <span class="brand-sub">BUILD BOLD<span class="accent-orange">.</span></span>
+        </span>
+      </a>
+      <nav class="nav-actions" aria-label="Main">
+        <a class="nav-link" href="../index.html#home">Home</a>
+        <a class="nav-link is-active nav-static-active" href="../index.html#nx-series" aria-current="page">NX-Series</a>
+        <div class="nav-dropdown" data-dropdown>
+          <button class="nav-link nav-dropdown-trigger" type="button" aria-expanded="false" aria-haspopup="true">
+            Other Stuff
+            <svg class="nav-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+              <path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <div class="nav-dropdown-menu" role="menu">
+            <a class="nav-dropdown-item" href="../index.html#freestyle-series" role="menuitem">Freestyle series</a>
+            <a class="nav-dropdown-item" href="../index.html#fan-film-props" role="menuitem">Fan-film props</a>
+            <a class="nav-dropdown-item" href="../index.html#software-tools" role="menuitem">Software tools</a>
+          </div>
+        </div>
+        <a class="nav-link" href="../develop.html">Develop</a>
+        <a class="nav-link" href="../index.html#about">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <!-- Top Product Hero -->
+    <section class="hero-band">
+      <div class="wrap">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html#nx-series">NX-Series</a>
+          <span>/</span>
+          <span>NX-ISD</span>
+        </nav>
+
+        <div class="product-hero">
+          <div class="product-gallery">
+            <div class="gallery-main">
+              <img id="gallery-main-img" src="../assets/images/nx-isd-top.png" alt="NX-ISD v1.4 top PCB render" />
+            </div>
+            <div class="gallery-thumbs" role="group" aria-label="NX-ISD views">
+              <button class="gallery-thumb is-active" type="button" data-img="../assets/images/nx-isd-top.png" data-alt="NX-ISD v1.4 top PCB render" title="Top">
+                <img src="../assets/images/nx-isd-top.png" alt="Top view thumbnail" />
+              </button>
+              <button class="gallery-thumb" type="button" data-img="../assets/images/nx-isd-bottom.png" data-alt="NX-ISD v1.4 bottom PCB render" title="Bottom">
+                <img src="../assets/images/nx-isd-bottom.png" alt="Bottom view thumbnail" />
+              </button>
+              <button class="gallery-thumb" type="button" data-img="../assets/images/nx-isd-side.png" data-alt="NX-ISD v1.4 isometric PCB render" title="Isometric">
+                <img src="../assets/images/nx-isd-side.png" alt="Isometric view thumbnail" />
+              </button>
+            </div>
+          </div>
+
+          <div class="product-summary">
+            <span class="hero-bar" aria-hidden="true"></span>
+            <h1 class="page-title">NX-ISD<span class="accent-orange">.</span></h1>
+            <span class="product-subtitle">REV V1.4 &middot; ESP32-S3 &middot; ISD-CORE</span>
+            <p class="hero-sub">
+              Intelligent Sensor Device. Born from pushing the CircuitMess Artemis Watch concept
+              further into a custom tactical multi-sensor wearable running a dual-core FreeRTOS
+              operating system.
+            </p>
+
+            <div class="product-note">
+              <strong>Open Hardware &amp; Software:</strong> PCB files are licensed under CERN-OHL-S
+              v2 and ISD-Core firmware under GPLv3. Every milestone revision (v1.0, v1.3, v1.4) stays
+              archived in the repo.
+            </div>
+
+            <div class="product-actions">
+              <a class="btn-primary" href="https://github.com/Ghost3379/NX-ISD" target="_blank" rel="noopener noreferrer">GitHub Repository &rarr;</a>
+              <a class="btn-secondary" href="https://github.com/Ghost3379/NX-ISD/blob/main/ISD-PCB/PRODUCTION-GUIDE.md" target="_blank" rel="noopener noreferrer">Production Guide &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Key Highlights -->
+    <section class="home-section band-tinted">
+      <div class="wrap">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Architecture</span>
+            <h2 class="section-title">Meet NX-ISD<span class="accent-orange">.</span></h2>
+          </div>
+        </div>
+
+        <div class="highlight-grid">
+          <div class="highlight-item">
+            <span class="highlight-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+              </svg>
+            </span>
+            <h3>Multi-sensor wearable.</h3>
+            <p>
+              Integrates a BNO085 9-DOF IMU, BME680/690 gas and weather sensor, OPT3001 photopic
+              lux sensor, and MAX30102 PPG biometrics on a clean isolated 1.8V rail.
+            </p>
+          </div>
+
+          <div class="highlight-item">
+            <span class="highlight-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="4" width="16" height="16" rx="2"/>
+                <rect x="9" y="9" width="6" height="6"/>
+                <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/>
+              </svg>
+            </span>
+            <h3>ISD-Core FreeRTOS OS.</h3>
+            <p>
+              Dual-core task architecture combining NX-MSF sensor fusion, NX-AIS contextual
+              advisories, and NX-SDS hardware self-diagnostics, paired with the NX-Uplink app.
+            </p>
+          </div>
+
+          <div class="highlight-item">
+            <span class="highlight-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M12 7v5l3 2"/>
+              </svg>
+            </span>
+            <h3>Supercap RTC &amp; 4-bit SDMMC.</h3>
+            <p>
+              Revision v1.4 pairs an RV-3028-C7 RTC with an 11 mF rechargeable supercapacitor
+              (~6.2 days backup), 4-bit SDMMC MicroSD storage, and a direct 40 MHz SPI display bus.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PCB Dimensions / Overview -->
+    <section class="home-section">
+      <div class="wrap">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Reference</span>
+            <h2 class="section-title">PCB overview &amp; dimensions<span class="accent-orange">.</span></h2>
+          </div>
+          <a class="section-action" href="../assets/images/nx-isd-dimensions.png" target="_blank" rel="noopener noreferrer">Open full drawing &rarr;</a>
+        </div>
+
+        <div class="diagram-frame">
+          <img src="../assets/images/nx-isd-dimensions.png" alt="NX-ISD v1.4 mechanical dimensions" loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Features & Specifications -->
+    <section class="home-section band-tinted">
+      <div class="wrap">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Hardware (Rev v1.4)</span>
+            <h2 class="section-title">Features &amp; specifications<span class="accent-orange">.</span></h2>
+          </div>
+        </div>
+
+        <div class="stat-strip">
+          <div>
+            <span class="stat-label">Processor</span>
+            <span class="stat-value">ESP32-S3</span>
+            <span class="stat-sub">Dual-Core LX7 &middot; 240 MHz</span>
+          </div>
+          <div>
+            <span class="stat-label">Flash</span>
+            <span class="stat-value">16 MB</span>
+            <span class="stat-sub">Quad SPI</span>
+          </div>
+          <div>
+            <span class="stat-label">PSRAM</span>
+            <span class="stat-value">8 MB</span>
+            <span class="stat-sub">Octal SPI</span>
+          </div>
+          <div>
+            <span class="stat-label">Display</span>
+            <span class="stat-value">1.54&quot; IPS</span>
+            <span class="stat-sub">240&times;240 @ 40 MHz SPI</span>
+          </div>
+          <div>
+            <span class="stat-label">Revision</span>
+            <span class="stat-value">v1.4</span>
+            <span class="stat-sub">Production Milestone</span>
+          </div>
+        </div>
+
+        <div class="wireless-bar">
+          <div>
+            <span class="wireless-bar-label">Wireless</span>
+            <span class="wireless-bar-val">Wi-Fi 4 (2.4 GHz 802.11b/g/n) &middot; BLE 5.0 + Mesh</span>
+          </div>
+          <span class="wireless-bar-val" style="color: var(--muted);">NX-Uplink BLE Bridge</span>
+        </div>
+
+        <dl class="nx-specs">
+          <div class="nx-spec">
+            <dt>Microcontroller</dt>
+            <dd>ESP32-S3-WROOM-1-N16R8 (240 MHz, 16 MB Quad-SPI Flash, 8 MB Octal PSRAM)</dd>
+          </div>
+          <div class="nx-spec">
+            <dt>Mass Storage</dt>
+            <dd>Molex 105162-0001 MicroSD slot in 4-bit SDMMC bus mode</dd>
+          </div>
+          <div class="nx-spec">
+            <dt>Motion / IMU</dt>
+            <dd>CEVA / Hillcrest Labs BNO085 9-DOF IMU with dedicated 32.768 kHz crystal</dd>
+          </div>
+          <div class="nx-spec">
+            <dt>Environment</dt>
+            <dd>Bosch BME680 / BME690 (gas MOX, pressure, humidity, temperature)</dd>
+          </div>
+          <div class="nx-spec">
+            <dt>Ambient Light</dt>
+            <dd>TI OPT3001DNPR precision photopic lux sensor</dd>
+          </div>
+          <div class="nx-spec">
+            <dt>Biometrics</dt>
+            <dd>MAX30102 SpO2 and heart-rate PPG sensor on isolated 1.8V rail (PCA9306 shifter)</dd>
+          </div>
+          <div class="nx-spec">
+            <dt>RTC &amp; Backup</dt>
+            <dd>Micro Crystal RV-3028-C7 (45 nA typ.) + 11 mF Seiko CPH3225A supercapacitor (~6.2d backup)</dd>
+          </div>
+          <div class="nx-spec">
+            <dt>Battery &amp; Gauge</dt>
+            <dd>USB-C BQ25170 linear charger (600 mA for 1S 1200 mAh LiPo) + MAX17048 fuel gauge</dd>
+          </div>
+          <div class="nx-spec">
+            <dt>Power Rails</dt>
+            <dd>TLV62568 3.3V 1A buck (~95% eff.) + RT9193 1.8V 300 mA ultra-low-noise LDO</dd>
+          </div>
+          <div class="nx-spec">
+            <dt>Display</dt>
+            <dd>1.54&quot; 240&times;240 IPS TFT (ST7789V2) via 10-pin 0.5 mm FPC on direct 40 MHz 3.3V SPI</dd>
+          </div>
+          <div class="nx-spec">
+            <dt>Optical &amp; Audio</dt>
+            <dd>4&times;4 serpentine NeoPixel RGB matrix (PMOS power-gated) + 16&Omega; SMT buzzer</dd>
+          </div>
+          <div class="nx-spec">
+            <dt>Controls</dt>
+            <dd>TM-2025A 5-way navigation lever, tactical wake push-button, physical BOOT &amp; RST buttons</dd>
+          </div>
+          <div class="nx-spec">
+            <dt>Revisions</dt>
+            <dd class="nx-revs">
+              <a href="https://github.com/Ghost3379/NX-ISD/tree/main/ISD-PCB/NX-ISD_v1p4" target="_blank" rel="noopener noreferrer">v1.4 (Current)</a>
+              <a href="https://github.com/Ghost3379/NX-ISD/tree/main/ISD-PCB/NX-ISD_v1p3" target="_blank" rel="noopener noreferrer">v1.3 Prototype</a>
+              <a href="https://github.com/Ghost3379/NX-ISD/tree/main/ISD-PCB/NX-ISD_v1p0" target="_blank" rel="noopener noreferrer">v1.0 Archive</a>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Documentation & Downloads -->
+    <section class="home-section">
+      <div class="wrap">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Resources</span>
+            <h2 class="section-title">Docs &amp; files<span class="accent-orange">.</span></h2>
+          </div>
+        </div>
+
+        <div class="resource-grid">
+          <article class="item-card">
+            <h3 class="item-name">Hardware &amp; Fabrication</h3>
+            <p class="item-desc">
+              KiCad design files, RS-274X Gerbers for v1.4, interactive HTML BOM, 5-page schematic PDF, and JLCPCB ordering guide.
+            </p>
+            <div class="item-links">
+              <a href="https://github.com/Ghost3379/NX-ISD" target="_blank" rel="noopener noreferrer">NX-ISD Repo &rarr;</a>
+              <a href="https://github.com/Ghost3379/NX-ISD/blob/main/ISD-PCB/PRODUCTION-GUIDE.md" target="_blank" rel="noopener noreferrer">Production Guide &rarr;</a>
+            </div>
+          </article>
+
+          <article class="item-card">
+            <h3 class="item-name">ISD-Core &amp; NX-Uplink</h3>
+            <p class="item-desc">
+              Dual-core FreeRTOS operating system, user manual, PC CLI tool (isd-cli), and the Android companion app.
+            </p>
+            <div class="item-links">
+              <a href="https://github.com/Ghost3379/NX-ISD/blob/main/ISD-Core/MANUAL.md" target="_blank" rel="noopener noreferrer">ISD-Core Manual &rarr;</a>
+              <a href="https://github.com/Ghost3379/NX-Uplink" target="_blank" rel="noopener noreferrer">NX-Uplink App &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="footer-brand" href="../index.html#home">
+        <img src="../assets/logo.svg" alt="" width="22" height="22" />
+        <span>Ghost<span class="accent-orange">3379</span></span>
+      </a>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="../index.html#home">Home</a>
+        <a href="../index.html#nx-series">NX-Series</a>
+        <a href="../index.html#freestyle-series">Freestyle</a>
+        <a href="../index.html#fan-film-props">Props</a>
+        <a href="../index.html#software-tools">Tools</a>
+        <a href="../develop.html">Develop</a>
+        <a href="../index.html#about">About</a>
+        <a href="https://github.com/Ghost3379" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+      <div class="footer-right">
+        <span>&copy; 2026 Ghost3379</span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="to-top" type="button" aria-label="Back to top">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path d="M3.5 10L8 5.5L12.5 10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+
+  <script>
+    (() => {
+      // Image gallery thumbnails
+      const mainImg = document.getElementById("gallery-main-img");
+      const thumbs = Array.from(document.querySelectorAll(".gallery-thumb"));
+      if (mainImg && thumbs.length) {
+        thumbs.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            mainImg.src = btn.dataset.img;
+            mainImg.alt = btn.dataset.alt || "";
+            thumbs.forEach((t) => t.classList.toggle("is-active", t === btn));
+          });
+        });
+      }
+
+      // Header dropdown (click support)
+      const dropdown = document.querySelector("[data-dropdown]");
+      const trigger = dropdown ? dropdown.querySelector(".nav-dropdown-trigger") : null;
+      if (dropdown && trigger) {
+        trigger.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const open = !dropdown.classList.contains("is-open");
+          dropdown.classList.toggle("is-open", open);
+          trigger.setAttribute("aria-expanded", open ? "true" : "false");
+        });
+        document.addEventListener("click", (e) => {
+          if (!dropdown.contains(e.target)) {
+            dropdown.classList.remove("is-open");
+            trigger.setAttribute("aria-expanded", "false");
+          }
+        });
+      }
+
+      // Floating back-to-top button
+      const toTop = document.querySelector(".to-top");
+      if (toTop) {
+        const update = () => toTop.classList.toggle("is-visible", window.scrollY > 240);
+        window.addEventListener("scroll", update, { passive: true });
+        update();
+        toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+      }
+    })();
+  </script>
+</body>
+
+</html>
