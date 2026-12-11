@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NX-Uplink | Ghost3379</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="../style.css" />
+</head>
+
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="../index.html#home">
+        <img class="brand-logo" src="../assets/logo.svg" alt="" width="36" height="36" />
+        <span class="brand-text">
+          <span class="brand-title">Ghost<span class="accent-orange">3379</span></span>
+          <span class="brand-sub">BUILD BOLD<span class="accent-orange">.</span></span>
+        </span>
+      </a>
+      <nav class="nav-actions" aria-label="Main">
+        <a class="nav-link" href="../index.html#home">Home</a>
+        <a class="nav-link is-active nav-static-active" href="../index.html#nx-series" aria-current="page">NX-Series</a>
+        <div class="nav-dropdown" data-dropdown>
+          <button class="nav-link nav-dropdown-trigger" type="button" aria-expanded="false" aria-haspopup="true">
+            Other Stuff
+            <svg class="nav-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+              <path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <div class="nav-dropdown-menu" role="menu">
+            <a class="nav-dropdown-item" href="../index.html#freestyle-series" role="menuitem">Freestyle series</a>
+            <a class="nav-dropdown-item" href="../index.html#fan-film-props" role="menuitem">Fan-film props</a>
+            <a class="nav-dropdown-item" href="../index.html#software-tools" role="menuitem">Software tools</a>
+          </div>
+        </div>
+        <a class="nav-link" href="../develop.html">Develop</a>
+        <a class="nav-link" href="../index.html#about">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <!-- Top Product Hero -->
+    <section class="hero-band">
+      <div class="wrap">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html#nx-series">NX-Series</a>
+          <span>/</span>
+          <span>NX-Uplink</span>
+        </nav>
+
+        <div class="product-hero">
+          <div class="product-gallery">
+            <div class="gallery-main">
+              <img id="gallery-main-img" src="../assets/images/nx-uplink-logo.png" alt="NX-Uplink Android companion app icon" />
+            </div>
+          </div>
+
+          <div class="product-summary">
+            <span class="hero-bar" aria-hidden="true"></span>
+            <h1 class="page-title">NX-Uplink<span class="accent-orange">.</span></h1>
+            <span class="product-subtitle">V0.1 ALPHA &middot; ANDROID &middot; KOTLIN + COMPOSE</span>
+            <p class="hero-sub">
+              Official native Android companion app for the NX hardware ecosystem. Built to pair
+              with, monitor, and configure NX-Series devices over BLE with a zero-bloat OLED
+              tactical amber interface.
+            </p>
+
+            <div class="product-note">
+              <strong>Open Source (GPLv3):</strong> Built natively in Kotlin and Jetpack Compose
+              with precompiled APKs available directly in the repository for sideloading or ADB
+              install.
+            </div>
+
+            <div class="product-actions">
+              <a class="btn-primary" href="https://github.com/Ghost3379/NX-Uplink" target="_blank" rel="noopener noreferrer">GitHub Repository &rarr;</a>
+              <a class="btn-secondary" href="https://github.com/Ghost3379/NX-Uplink/blob/main/builds/NX-Uplink-v0.1.apk" target="_blank" rel="noopener noreferrer">Download v0.1 APK &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Key Highlights -->
+    <section class="home-section band-tinted">
+      <div class="wrap">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Architecture</span>
+            <h2 class="section-title">Meet NX-Uplink<span class="accent-orange">.</span></h2>
+          </div>
+        </div>
+
+        <div class="highlight-grid">
+          <div class="highlight-item">
+            <span class="highlight-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12.55a11 11 0 0 1 14.08 0"/>
+                <path d="M8.53 16.11a6 6 0 0 1 6.95 0"/>
+                <circle cx="12" cy="20" r="1"/>
+              </svg>
+            </span>
+            <h3>Device fleet registry.</h3>
+            <p>
+              Clean start screen, sliding tactical drawer, and quick-view device popup for seamless
+              discovery, BLE pairing, battery telemetry, and firmware ID checks across NX hardware.
+            </p>
+          </div>
+
+          <div class="highlight-item">
+            <span class="highlight-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 20 6.5 20 17.5 12 22 4 17.5 4 6.5 12 2"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            </span>
+            <h3>Hex subsystem matrix.</h3>
+            <p>
+              Dedicated control panels for General telemetry, Peripherie (RTC sync &amp; LED
+              matrix), Notifications &amp; haptics, Health biometrics, and an onboard Field Manual.
+            </p>
+          </div>
+
+          <div class="highlight-item">
+            <span class="highlight-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="6" y="2" width="12" height="20" rx="2"/>
+                <line x1="10" y1="18" x2="14" y2="18"/>
+              </svg>
+            </span>
+            <h3>OLED &amp; foldable ready.</h3>
+            <p>
+              Pure OLED black surfaces paired with tactical amber accents, tailored for both
+              standard vertical viewports and Galaxy Z Flip Flex Window cover screens.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features & Specifications -->
+    <section class="home-section">
+      <div class="wrap">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Software</span>
+            <h2 class="section-title">Features &amp; specifications<span class="accent-orange">.</span></h2>
+          </div>
+        </div>
+
+        <div class="stat-strip">
+          <div>
+            <span class="stat-label">Platform</span>
+            <span class="stat-value">Android</span>
+            <span class="stat-sub">API 26+ (Android 8.0)</span>
+          </div>
+          <div>
+            <span class="stat-label">Stack</span>
+            <span class="stat-value">Kotlin</span>
+            <span class="stat-sub">Jetpack Compose + M3</span>
+          </div>
+          <div>
+            <span class="stat-label">Link</span>
+            <span class="stat-value">BLE</span>
+            <span class="stat-sub">Bluetooth Low Energy</span>
+          </div>
+          <div>
+            <span class="stat-label">Build</span>
+            <span class="stat-value">v0.1</span>
+            <span class="stat-sub">0.1.0-ALPHA APK</span>
+          </div>
+          <div>
+            <span class="stat-label">License</span>
+            <span class="stat-value">GPLv3</span>
+            <span class="stat-sub">Open Source</span>
+          </div>
+        </div>
+
+        <div class="wireless-bar">
+          <div>
+            <span class="wireless-bar-label">Target Ecosystem</span>
+            <span class="wireless-bar-val">NX-ISD (Tactical Wearable) &middot; NX-Edge (M.2 2260 Board)</span>
+          </div>
+          <span class="wireless-bar-val" style="color: var(--muted);">Package: com.nx.uplink</span>
+        </div>
+
+        <dl class="nx-specs">
+          <div class="nx-spec">
+            <dt>Package ID</dt>
+            <dd><code>com.nx.uplink</code> (Version 0.1.0-ALPHA)</dd>
+          </div>
+          <div class="nx-spec">
+            <dt>Framework</dt>
+            <dd>Native Android &mdash; Kotlin 1.9.24, Jetpack Compose BOM 2024.06.00, Material 3</dd>
+          </div>
+          <div class="nx-spec">
+            <dt>SDK Targets</dt>
+            <dd>Minimum SDK 26 (Android 8.0), Target / Compile SDK 34 (Android 14), Build Tools 36.0.0</dd>
+          </div>
+          <div class="nx-spec">
+            <dt>Permissions</dt>
+            <dd>Bluetooth / BLE Scan &amp; Connect, Fine Location (legacy BLE scan), Vibrate (tactical haptics)</dd>
+          </div>
+          <div class="nx-spec">
+            <dt>Subsystems</dt>
+            <dd>General (power &amp; storage), Peripherie (RTC sync &amp; LED matrix), Notifications, Health (PPG), Field Manual</dd>
+          </div>
+          <div class="nx-spec">
+            <dt>Visual Theme</dt>
+            <dd>Pure OLED Black (<code>#000000</code>), Tactical Amber (<code>#FF8800</code>), Circuit Forem &amp; Typewriter fonts</dd>
+          </div>
+          <div class="nx-spec">
+            <dt>Form Factors</dt>
+            <dd>Standard Android portrait + Galaxy Z Flip foldable optimization (Flex Window &amp; unfolded)</dd>
+          </div>
+          <div class="nx-spec">
+            <dt>Build Toolchain</dt>
+            <dd>Gradle Kotlin DSL, JDK 17 (<code>./gradlew assembleDebug</code> / <code>adb install</code>)</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Documentation & Downloads -->
+    <section class="home-section band-tinted">
+      <div class="wrap">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Resources</span>
+            <h2 class="section-title">Source &amp; builds<span class="accent-orange">.</span></h2>
+          </div>
+        </div>
+
+        <div class="resource-grid">
+          <article class="item-card">
+            <h3 class="item-name">GitHub Repository</h3>
+            <p class="item-desc">
+              Full Kotlin &amp; Jetpack Compose source code, Gradle configuration, custom fonts, and GPLv3 license.
+            </p>
+            <div class="item-links">
+              <a href="https://github.com/Ghost3379/NX-Uplink" target="_blank" rel="noopener noreferrer">Open NX-Uplink Repo &rarr;</a>
+            </div>
+          </article>
+
+          <article class="item-card">
+            <h3 class="item-name">Precompiled APK</h3>
+            <p class="item-desc">
+              Grab the prebuilt v0.1 Android APK directly from the repo's builds folder to test on your device.
+            </p>
+            <div class="item-links">
+              <a href="https://github.com/Ghost3379/NX-Uplink/blob/main/builds/NX-Uplink-v0.1.apk" target="_blank" rel="noopener noreferrer">NX-Uplink-v0.1.apk &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="footer-brand" href="../index.html#home">
+        <img src="../assets/logo.svg" alt="" width="22" height="22" />
+        <span>Ghost<span class="accent-orange">3379</span></span>
+      </a>
+      <div class="footer-right">
+        <span>&copy; 2026 Ghost3379</span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="to-top" type="button" aria-label="Back to top">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path d="M3.5 10L8 5.5L12.5 10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+
+  <script src="../product.js"></script>
+</body>
+
+</html>

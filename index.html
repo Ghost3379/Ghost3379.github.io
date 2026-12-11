@@ -17,7 +17,7 @@
 <body>
   <header>
     <div class="wrap nav">
-      <a class="brand" href="https://github.com/Ghost3379" target="_blank" rel="noopener noreferrer">
+      <a class="brand" href="#home" data-route-link="home">
         <img class="brand-logo" src="assets/logo.svg" alt="" width="36" height="36" />
         <span class="brand-text">
           <span class="brand-title">Ghost<span class="accent-orange">3379</span></span>
@@ -271,10 +271,7 @@
               </dl>
 
               <div class="item-links">
-                <a href="NX-Series/nx-edge.html">Full Specs &rarr;</a>
-                <a href="https://github.com/Ghost3379/NX-Edge" target="_blank" rel="noopener noreferrer">GitHub Repo &rarr;</a>
-                <a href="https://github.com/Ghost3379/NX-Edge/blob/main/docs/HARDWARE_MANUAL.md" target="_blank" rel="noopener noreferrer">Hardware Manual &rarr;</a>
-                <a href="https://github.com/Ghost3379/NX-Edge/blob/main/docs/RF_DESIGN_GUIDE.md" target="_blank" rel="noopener noreferrer">RF Design Guide &rarr;</a>
+                <a href="NX-Series/nx-edge.html">Specsheet &rarr;</a>
               </div>
             </div>
           </div>
@@ -326,10 +323,50 @@
               </dl>
 
               <div class="item-links">
-                <a href="NX-Series/nx-isd.html">Full Specs &rarr;</a>
-                <a href="https://github.com/Ghost3379/NX-ISD" target="_blank" rel="noopener noreferrer">GitHub Repo &rarr;</a>
-                <a href="https://github.com/Ghost3379/NX-ISD/blob/main/ISD-PCB/PRODUCTION-GUIDE.md" target="_blank" rel="noopener noreferrer">Production Guide &rarr;</a>
-                <a href="https://github.com/Ghost3379/NX-Uplink" target="_blank" rel="noopener noreferrer">NX-Uplink App &rarr;</a>
+                <a href="NX-Series/nx-isd.html">Specsheet &rarr;</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="home-section band-tinted">
+        <div class="wrap">
+          <div class="nx-product">
+            <div class="nx-media">
+              <img src="assets/images/nx-uplink-logo.png" alt="NX-Uplink Android companion app logo" loading="lazy" />
+            </div>
+
+            <div class="nx-body">
+              <span class="section-kicker">Ecosystem Companion App</span>
+              <h2 class="nx-title">NX-Uplink</h2>
+              <p class="nx-lead">
+                Native Android companion app for the NX hardware ecosystem. Pairs over BLE to
+                monitor telemetry, sync time and notifications, and manage devices across an OLED
+                tactical amber interface.
+              </p>
+
+              <dl class="nx-specs">
+                <div class="nx-spec">
+                  <dt>Platform</dt>
+                  <dd>Android 8.0+ (API 26&ndash;34), optimized for portrait &amp; Z Flip foldables</dd>
+                </div>
+                <div class="nx-spec">
+                  <dt>Stack</dt>
+                  <dd>Kotlin 1.9 + Jetpack Compose (Material 3), OLED black &amp; amber UI</dd>
+                </div>
+                <div class="nx-spec">
+                  <dt>Subsystems</dt>
+                  <dd>Device fleet registry, General telemetry, Peripherie, Notifications, Health, Field Manual</dd>
+                </div>
+                <div class="nx-spec">
+                  <dt>Build &amp; License</dt>
+                  <dd>v0.1.0-ALPHA precompiled APK &middot; GNU GPLv3</dd>
+                </div>
+              </dl>
+
+              <div class="item-links">
+                <a href="NX-Series/nx-uplink.html">Specsheet &rarr;</a>
               </div>
             </div>
           </div>
@@ -417,8 +454,11 @@
             <span class="fact-val">Custom PCBs, embedded software, tools, cosplay</span>
           </div>
           <div class="fact-row">
-            <span class="fact-key">GitHub</span>
-            <a class="fact-val" href="https://github.com/Ghost3379" target="_blank" rel="noopener noreferrer">github.com/Ghost3379</a>
+            <span class="fact-key">Socials</span>
+            <div class="fact-links">
+              <a class="fact-val" href="https://github.com/Ghost3379" target="_blank" rel="noopener noreferrer">github.com/Ghost3379</a>
+              <a class="fact-val" href="https://www.youtube.com/@ghost-3379" target="_blank" rel="noopener noreferrer">youtube.com/@ghost-3379</a>
+            </div>
           </div>
         </aside>
         </div>
@@ -432,16 +472,6 @@
         <img src="assets/logo.svg" alt="" width="22" height="22" />
         <span>Ghost<span class="accent-orange">3379</span></span>
       </a>
-
-      <nav class="footer-links" aria-label="Footer">
-        <a href="#home" data-route-link="home">Home</a>
-        <a href="#nx-series" data-route-link="nx-series">NX-Series</a>
-        <a href="#freestyle-series" data-route-link="freestyle-series">Freestyle</a>
-        <a href="#fan-film-props" data-route-link="fan-film-props">Props</a>
-        <a href="#software-tools" data-route-link="software-tools">Tools</a>
-        <a href="#about" data-route-link="about">About</a>
-        <a href="https://github.com/Ghost3379" target="_blank" rel="noopener noreferrer">GitHub</a>
-      </nav>
 
       <div class="footer-right">
         <span>&copy; 2026 Ghost3379</span>

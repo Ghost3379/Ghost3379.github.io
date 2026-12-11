@@ -17,7 +17,7 @@
 <body>
   <header>
     <div class="wrap nav">
-      <a class="brand" href="https://github.com/Ghost3379" target="_blank" rel="noopener noreferrer">
+      <a class="brand" href="../index.html#home">
         <img class="brand-logo" src="../assets/logo.svg" alt="" width="36" height="36" />
         <span class="brand-text">
           <span class="brand-title">Ghost<span class="accent-orange">3379</span></span>
@@ -134,7 +134,7 @@
             <h3>ISD-Core FreeRTOS OS.</h3>
             <p>
               Dual-core task architecture combining NX-MSF sensor fusion, NX-AIS contextual
-              advisories, and NX-SDS hardware self-diagnostics, paired with the NX-Uplink app.
+              advisories, and NX-SDS hardware self-diagnostics at ~42 FPS.
             </p>
           </div>
 
@@ -215,7 +215,7 @@
             <span class="wireless-bar-label">Wireless</span>
             <span class="wireless-bar-val">Wi-Fi 4 (2.4 GHz 802.11b/g/n) &middot; BLE 5.0 + Mesh</span>
           </div>
-          <span class="wireless-bar-val" style="color: var(--muted);">NX-Uplink BLE Bridge</span>
+          <span class="wireless-bar-val" style="color: var(--muted);">ESP32-S3-WROOM-1 PCB Antenna</span>
         </div>
 
         <dl class="nx-specs">
@@ -302,13 +302,13 @@
           </article>
 
           <article class="item-card">
-            <h3 class="item-name">ISD-Core &amp; NX-Uplink</h3>
+            <h3 class="item-name">ISD-Core Firmware</h3>
             <p class="item-desc">
-              Dual-core FreeRTOS operating system, user manual, PC CLI tool (isd-cli), and the Android companion app.
+              Dual-core FreeRTOS operating system, user manual, architecture guide, and the offline PC config tool (isd-cli).
             </p>
             <div class="item-links">
               <a href="https://github.com/Ghost3379/NX-ISD/blob/main/ISD-Core/MANUAL.md" target="_blank" rel="noopener noreferrer">ISD-Core Manual &rarr;</a>
-              <a href="https://github.com/Ghost3379/NX-Uplink" target="_blank" rel="noopener noreferrer">NX-Uplink App &rarr;</a>
+              <a href="https://github.com/Ghost3379/NX-ISD/tree/main/tools" target="_blank" rel="noopener noreferrer">isd-cli Tool &rarr;</a>
             </div>
           </article>
         </div>
@@ -322,16 +322,6 @@
         <img src="../assets/logo.svg" alt="" width="22" height="22" />
         <span>Ghost<span class="accent-orange">3379</span></span>
       </a>
-      <nav class="footer-links" aria-label="Footer">
-        <a href="../index.html#home">Home</a>
-        <a href="../index.html#nx-series">NX-Series</a>
-        <a href="../index.html#freestyle-series">Freestyle</a>
-        <a href="../index.html#fan-film-props">Props</a>
-        <a href="../index.html#software-tools">Tools</a>
-        <a href="../develop.html">Develop</a>
-        <a href="../index.html#about">About</a>
-        <a href="https://github.com/Ghost3379" target="_blank" rel="noopener noreferrer">GitHub</a>
-      </nav>
       <div class="footer-right">
         <span>&copy; 2026 Ghost3379</span>
       </div>
@@ -344,49 +334,7 @@
     </svg>
   </button>
 
-  <script>
-    (() => {
-      // Image gallery thumbnails
-      const mainImg = document.getElementById("gallery-main-img");
-      const thumbs = Array.from(document.querySelectorAll(".gallery-thumb"));
-      if (mainImg && thumbs.length) {
-        thumbs.forEach((btn) => {
-          btn.addEventListener("click", () => {
-            mainImg.src = btn.dataset.img;
-            mainImg.alt = btn.dataset.alt || "";
-            thumbs.forEach((t) => t.classList.toggle("is-active", t === btn));
-          });
-        });
-      }
-
-      // Header dropdown (click support)
-      const dropdown = document.querySelector("[data-dropdown]");
-      const trigger = dropdown ? dropdown.querySelector(".nav-dropdown-trigger") : null;
-      if (dropdown && trigger) {
-        trigger.addEventListener("click", (e) => {
-          e.stopPropagation();
-          const open = !dropdown.classList.contains("is-open");
-          dropdown.classList.toggle("is-open", open);
-          trigger.setAttribute("aria-expanded", open ? "true" : "false");
-        });
-        document.addEventListener("click", (e) => {
-          if (!dropdown.contains(e.target)) {
-            dropdown.classList.remove("is-open");
-            trigger.setAttribute("aria-expanded", "false");
-          }
-        });
-      }
-
-      // Floating back-to-top button
-      const toTop = document.querySelector(".to-top");
-      if (toTop) {
-        const update = () => toTop.classList.toggle("is-visible", window.scrollY > 240);
-        window.addEventListener("scroll", update, { passive: true });
-        update();
-        toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
-      }
-    })();
-  </script>
+  <script src="../product.js"></script>
 </body>
 
 </html>

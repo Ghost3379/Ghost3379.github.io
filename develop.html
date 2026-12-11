@@ -17,7 +17,7 @@
 <body>
   <header>
     <div class="wrap nav">
-      <a class="brand" href="https://github.com/Ghost3379" target="_blank" rel="noopener noreferrer">
+      <a class="brand" href="index.html#home">
         <img class="brand-logo" src="assets/logo.svg" alt="" width="36" height="36" />
         <span class="brand-text">
           <span class="brand-title">Ghost<span class="accent-orange">3379</span></span>
@@ -47,15 +47,256 @@
   </header>
 
   <main class="page-main">
-    <div class="sub-view">
+    <!-- Hero + Choose Your Path -->
+    <section class="hero-band">
       <div class="wrap">
         <div class="sub-hero-copy">
           <span class="hero-bar" aria-hidden="true"></span>
           <h1 class="page-title">Develop<span class="accent-orange">.</span></h1>
-          <p class="hero-sub">Developer docs, pinouts, and guides coming soon.</p>
+          <p class="hero-sub">
+            The main guide if you want to build, flash, or hack on Ghost3379 projects. Browse
+            hardware and software by series, jump into flashing tools, or check the bench FAQ.
+          </p>
+        </div>
+
+        <div class="dev-paths" aria-label="Developer sections">
+          <a class="dev-path-card" href="#catalog" data-preset-focus="build">
+            <span class="dev-path-num">01 / Build</span>
+            <h2>Hardware &amp; Fabrication</h2>
+            <p>Browse PCBs by series for KiCad files, Gerbers, schematics, pinouts, and manuals.</p>
+            <span class="dev-path-cta">Browse hardware &rarr;</span>
+          </a>
+
+          <a class="dev-path-card" href="#catalog" data-preset-focus="code">
+            <span class="dev-path-num">02 / Code</span>
+            <h2>Firmware &amp; Flashing</h2>
+            <p>Find libraries, PlatformIO/CircuitPython repos, companion apps, and the web flasher.</p>
+            <span class="dev-path-cta">Browse code &rarr;</span>
+          </a>
+
+          <a class="dev-path-card" href="#faq">
+            <span class="dev-path-num">03 / Help</span>
+            <h2>Help &amp; FAQ</h2>
+            <p>General bench bring-up checks, ESP32 bootloader mode, licenses, and where to ask.</p>
+            <span class="dev-path-cta">Go to FAQ &rarr;</span>
+          </a>
         </div>
       </div>
-    </div>
+    </section>
+
+    <!-- Project Directory (Search + Filter + Grouped by Series) -->
+    <section id="catalog" class="home-section band-tinted dev-section">
+      <div class="wrap">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Directory</span>
+            <h2 class="section-title">Projects &amp; docs<span class="accent-orange">.</span></h2>
+          </div>
+          <span class="catalog-count" id="catalog-count" aria-live="polite"></span>
+        </div>
+
+        <div class="catalog-toolbar" role="search" aria-label="Filter developer projects">
+          <div class="catalog-search-wrap">
+            <svg class="catalog-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input
+              id="catalog-search"
+              class="catalog-search"
+              type="search"
+              placeholder="Search boards, chips, or tools (e.g. ESP32-S3, CircuitPython, BLE, M.2)..."
+              autocomplete="off" />
+          </div>
+
+          <div class="catalog-filters">
+            <div class="filter-group" role="group" aria-label="Filter by series">
+              <span class="filter-label">Series</span>
+              <div class="filter-pills" id="series-filters"></div>
+            </div>
+
+            <div class="filter-group" role="group" aria-label="Filter by focus">
+              <span class="filter-label">Type</span>
+              <div class="filter-pills" id="type-filters">
+                <button class="filter-pill is-active" type="button" data-type="all" aria-pressed="true">All</button>
+                <button class="filter-pill" type="button" data-type="build" aria-pressed="false">Build / PCB</button>
+                <button class="filter-pill" type="button" data-type="code" aria-pressed="false">Firmware / Code</button>
+                <button class="filter-pill" type="button" data-type="app" aria-pressed="false">Apps &amp; CLI</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="catalog-groups" class="catalog-groups"></div>
+
+        <div id="catalog-empty" class="catalog-empty" hidden>
+          <p>No projects match your current search or filter.</p>
+          <button class="btn-secondary" id="catalog-reset" type="button">Reset filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Web Flasher & Universal Bench Basics -->
+    <section id="tools" class="home-section dev-section">
+      <div class="wrap">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Tools &amp; Workflow</span>
+            <h2 class="section-title">Flash &amp; bring-up<span class="accent-orange">.</span></h2>
+          </div>
+        </div>
+
+        <!-- Web Flasher Banner -->
+        <div class="flasher-banner">
+          <div class="flasher-copy">
+            <span class="flasher-badge">Browser Tool &middot; esptool-js &middot; Coming Soon</span>
+            <h3>Flash directly in your browser<span class="accent-orange">.</span></h3>
+            <p>
+              Select your hardware, pick a firmware release, and flash straight over USB-C with
+              live serial output&mdash;no IDE required. Powered by <code>esptool-js</code> over
+              Web Serial (desktop Chrome, Edge, and Opera).
+            </p>
+          </div>
+          <div class="flasher-action">
+            <span class="btn-soon" aria-disabled="true">Coming Soon</span>
+            <span class="flasher-hint">Dedicated flasher page &middot; pending hardware bring-up</span>
+          </div>
+        </div>
+
+        <!-- Universal 3-Step Maker Workflow -->
+        <div class="highlight-grid">
+          <div class="highlight-item">
+            <span class="highlight-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="8" y1="13" x2="16" y2="13"/>
+                <line x1="8" y1="17" x2="13" y2="17"/>
+              </svg>
+            </span>
+            <h3>1. Grab the repo files</h3>
+            <p>
+              Every open-hardware board ships with its KiCad project, Gerbers, BOM, schematics, and
+              fabrication notes right in GitHub.
+            </p>
+          </div>
+
+          <div class="highlight-item">
+            <span class="highlight-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M12 12l4-4"/>
+                <circle cx="12" cy="12" r="1.5"/>
+              </svg>
+            </span>
+            <h3>2. Multimeter before power</h3>
+            <p>
+              Before plugging in USB-C or a LiPo, probe power rails for shorts to GND, verify
+              JST-PH battery polarity, and power up on USB-C first with no cell connected.
+            </p>
+          </div>
+
+          <div class="highlight-item">
+            <span class="highlight-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6"/>
+                <polyline points="8 6 2 12 8 18"/>
+              </svg>
+            </span>
+            <h3>3. Flash &amp; run self-tests</h3>
+            <p>
+              Hold <code>BOOT</code>, tap <code>RST</code>, and release <code>BOOT</code> on blank
+              ESP32-S3 chips. Check each board's repo for exact Flash/PSRAM flags before uploading.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Help & FAQ -->
+    <section id="faq" class="home-section band-tinted dev-section">
+      <div class="wrap">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">03 &middot; Troubleshooting</span>
+            <h2 class="section-title">Help &amp; FAQ<span class="accent-orange">.</span></h2>
+          </div>
+          <a class="section-action" href="https://github.com/Ghost3379" target="_blank" rel="noopener noreferrer">Ask on GitHub &rarr;</a>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>My fresh ESP32-S3 board doesn't show up over USB-C or fails its first flash.</summary>
+            <div class="faq-body">
+              <p>
+                Blank ESP32-S3 chips won't enumerate a USB serial port until put into ROM bootloader
+                mode: <strong>hold <code>BOOT</code> &rarr; tap <code>RST</code> &rarr; release <code>BOOT</code></strong>,
+                then start flashing. Double-check that your USB-C cable carries data (not
+                charge-only) and enable <code>USB CDC On Boot</code> if using Arduino IDE.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>PSRAM isn't detected or GPIOs behave strangely after flashing.</summary>
+            <div class="faq-body">
+              <p>
+                Check whether your board uses <strong>QSPI</strong> or <strong>OPI</strong> PSRAM.
+                For example, <strong>NX-Edge</strong> uses external <strong>QSPI</strong> PSRAM
+                (selecting OPI conflicts with <code>GPIO33&ndash;37</code>), while
+                <strong>NX-ISD</strong> uses an ESP32-S3-WROOM module with <strong>OPI</strong>
+                PSRAM. Always match the build settings in that board's firmware README.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Can I plug NX-Edge into a PC motherboard or an M.2 NVMe/SATA enclosure?</summary>
+            <div class="faq-body">
+              <p>
+                <strong>No.</strong> Although it mechanically fits an M.2 2260 Key B socket, it uses
+                a custom high-power NX maker pinout (similar to SparkFun MicroMod) carrying raw
+                battery voltage, 5V rails, and Class-D speaker outputs. Never plug it into a PC slot.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>What should I check before plugging in a LiPo battery?</summary>
+            <div class="faq-body">
+              <p>
+                Always verify JST-PH wire polarity against the board's silkscreen and hardware
+                manual&mdash;off-the-shelf LiPo packs do not all share the same connector polarity.
+                Power up on USB-C first with no battery attached and confirm <code>+3V3</code> is clean.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>What licenses do these projects use, and can I modify or build them?</summary>
+            <div class="faq-body">
+              <p>
+                Hardware files are generally released under <strong>CERN-OHL-S v2</strong> and
+                firmware like <code>ISD-Core</code> under <strong>GPLv3</strong> (always check the
+                specific repository's <code>LICENSE</code> file). You're welcome to fabricate,
+                adapt, and learn from them under those terms.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Still stuck or found a hardware or documentation bug?</summary>
+            <div class="faq-body">
+              <p>
+                Open an issue on the project's GitHub repository with your board revision,
+                toolchain, and serial monitor output. Everything here stays open&mdash;bugs,
+                quirks, and fixes included.
+              </p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -64,21 +305,331 @@
         <img src="assets/logo.svg" alt="" width="22" height="22" />
         <span>Ghost<span class="accent-orange">3379</span></span>
       </a>
-      <nav class="footer-links" aria-label="Footer">
-        <a href="index.html#home">Home</a>
-        <a href="index.html#nx-series">NX-Series</a>
-        <a href="index.html#freestyle-series">Freestyle</a>
-        <a href="index.html#fan-film-props">Props</a>
-        <a href="index.html#software-tools">Tools</a>
-        <a href="develop.html">Develop</a>
-        <a href="index.html#about">About</a>
-        <a href="https://github.com/Ghost3379" target="_blank" rel="noopener noreferrer">GitHub</a>
-      </nav>
       <div class="footer-right">
         <span>&copy; 2026 Ghost3379</span>
       </div>
     </div>
   </footer>
+
+  <button class="to-top" type="button" aria-label="Back to top">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path d="M3.5 10L8 5.5L12.5 10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+
+  <script>
+    (() => {
+      // Series order & labels (add new series here as projects grow)
+      const SERIES = [
+        { id: "nx-series", label: "NX-Series", note: "Experimental modular hardware & ecosystem" },
+        { id: "freestyle", label: "Freestyle Series", note: "Standalone builds & desk hardware" },
+        { id: "software", label: "Software Tools", note: "Workflow utilities & helper scripts" },
+      ];
+
+      // Add any new board, prop, app, or tool as one entry below
+      const PROJECTS = [
+        {
+          id: "nx-edge",
+          name: "NX-Edge",
+          series: "nx-series",
+          types: ["build", "code"],
+          image: "assets/images/nx-edge-top.png",
+          imageAlt: "NX-Edge top PCB render",
+          desc: "Modular M.2 Key B embedded board with LiPo power-path, BNO085 IMU, MAX98357A audio, RV-3028 RTC, and dual-antenna RF switch.",
+          keywords: "esp32-s3 m.2 2260 qspi psram 6-layer arduino platformio circuitpython kicad gerbers rf bno085 max17048 i2c sdmmc prop",
+          buildLinks: [
+            { label: "Hardware Manual", href: "https://github.com/Ghost3379/NX-Edge/blob/main/docs/HARDWARE_MANUAL.md", external: true },
+            { label: "RF Guide", href: "https://github.com/Ghost3379/NX-Edge/blob/main/docs/RF_DESIGN_GUIDE.md", external: true },
+            { label: "Schematic PDF", href: "https://github.com/Ghost3379/NX-Edge/blob/main/docs/circuit%20diagrams/NX-Edge_MK1.pdf", external: true },
+            { label: "Pinout", href: "assets/images/nx-edge-pinout.png", external: true },
+            { label: "KiCad Files", href: "https://github.com/Ghost3379/NX-Edge/tree/main/Edge-PCB", external: true },
+          ],
+          codeLinks: [
+            { label: "Arduino / PIO", href: "https://github.com/Ghost3379/NX-Edge/tree/main/firmware/Arduino", external: true },
+            { label: "CircuitPython", href: "https://github.com/Ghost3379/NX-Edge/tree/main/firmware/CircuitPython", external: true },
+            { label: "Specsheet", href: "NX-Series/nx-edge.html", external: false },
+          ],
+        },
+        {
+          id: "nx-isd",
+          name: "NX-ISD",
+          series: "nx-series",
+          types: ["build", "code"],
+          image: "assets/images/nx-isd-top.png",
+          imageAlt: "NX-ISD v1.4 top PCB render",
+          desc: "Tactical multi-sensor smartwatch running ISD-Core with BNO085 IMU, BME690, OPT3001, MAX30102 PPG, and a 40 MHz IPS display.",
+          keywords: "esp32-s3 v1.4 opi psram freertos isd-core smartwatch wearable jlcpcb platformio isd-cli gerbers bom datasheets",
+          buildLinks: [
+            { label: "Production Guide", href: "https://github.com/Ghost3379/NX-ISD/blob/main/ISD-PCB/PRODUCTION-GUIDE.md", external: true },
+            { label: "Schematic PDF", href: "https://github.com/Ghost3379/NX-ISD/blob/main/docs/circuit%20diagrams/NX-ISD_v1p4.pdf", external: true },
+            { label: "Gerbers & BOM", href: "https://github.com/Ghost3379/NX-ISD/tree/main/ISD-PCB/NX-ISD_v1p4/production", external: true },
+            { label: "Datasheets", href: "https://github.com/Ghost3379/NX-ISD/tree/main/docs/datasheets", external: true },
+          ],
+          codeLinks: [
+            { label: "ISD-Core Dev Guide", href: "https://github.com/Ghost3379/NX-ISD/blob/main/ISD-Core/README.md", external: true },
+            { label: "User Manual", href: "https://github.com/Ghost3379/NX-ISD/blob/main/ISD-Core/MANUAL.md", external: true },
+            { label: "isd-cli Tool", href: "https://github.com/Ghost3379/NX-ISD/tree/main/tools", external: true },
+            { label: "Specsheet", href: "NX-Series/nx-isd.html", external: false },
+          ],
+        },
+        {
+          id: "nx-uplink",
+          name: "NX-Uplink",
+          series: "nx-series",
+          types: ["code", "app"],
+          image: "assets/images/nx-uplink-logo.png",
+          imageAlt: "NX-Uplink app logo",
+          desc: "Android companion app for the NX ecosystem, bridging BLE telemetry, notifications, and device sync with NX-ISD.",
+          keywords: "android kotlin mobile app ble bluetooth bridge companion sync nx-isd",
+          codeLinks: [
+            { label: "GitHub Repo", href: "https://github.com/Ghost3379/NX-Uplink", external: true },
+            { label: "Specsheet", href: "NX-Series/nx-uplink.html", external: false },
+          ],
+        },
+        {
+          id: "pad-avan",
+          name: "Pad-Avan",
+          series: "freestyle",
+          types: ["build", "code", "app"],
+          desc: "Customizable macro pad with 6 buttons, 2 rotary encoders, 128x32 OLED display, and a live Avalonia desktop configurator.",
+          keywords: "esp32-s3 macro pad macropad keypad encoder oled avalonia desktop usb hid firmware pcb",
+          codeLinks: [
+            { label: "GitHub Repo", href: "https://github.com/Ghost3379/Pad-Avan", external: true },
+          ],
+        },
+        {
+          id: "nicis-toolbox",
+          name: "nicis-toolbox",
+          series: "software",
+          types: ["code", "app"],
+          desc: "Collection of small workflow scripts and desktop utilities built to fix annoying everyday problems.",
+          keywords: "tools scripts utilities workflow cli automation open source",
+          codeLinks: [
+            { label: "GitHub Repo", href: "https://github.com/Ghost3379/nicis-toolbox", external: true },
+          ],
+        },
+      ];
+
+      const searchInput = document.getElementById("catalog-search");
+      const seriesContainer = document.getElementById("series-filters");
+      const typeContainer = document.getElementById("type-filters");
+      const groupsEl = document.getElementById("catalog-groups");
+      const countEl = document.getElementById("catalog-count");
+      const emptyEl = document.getElementById("catalog-empty");
+      const resetBtn = document.getElementById("catalog-reset");
+
+      let activeSeries = "all";
+      let activeType = "all";
+      let query = "";
+      const expandedSeries = new Set();
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function renderLinkRow(label, links) {
+        if (!links || !links.length) return "";
+        const items = links
+          .map((link) => {
+            const attrs = link.external ? ' target="_blank" rel="noopener noreferrer"' : "";
+            return `<a href="${escapeHtml(link.href)}"${attrs}>${escapeHtml(link.label)} &rarr;</a>`;
+          })
+          .join("");
+        return `
+          <div class="proj-link-row">
+            <span class="proj-row-label">${escapeHtml(label)}</span>
+            <div class="proj-links">${items}</div>
+          </div>
+        `;
+      }
+
+      function renderCard(project) {
+        const visual = project.image
+          ? `<div class="proj-thumb"><img src="${escapeHtml(project.image)}" alt="${escapeHtml(project.imageAlt || project.name)}" loading="lazy" /></div>`
+          : "";
+
+        return `
+          <article class="proj-card">
+            ${visual}
+            <h3 class="proj-name">${escapeHtml(project.name)}</h3>
+            <p class="proj-desc">${escapeHtml(project.desc)}</p>
+            <div class="proj-link-groups">
+              ${renderLinkRow("Build", project.buildLinks)}
+              ${renderLinkRow("Code", project.codeLinks)}
+            </div>
+          </article>
+        `;
+      }
+
+      function matchesProject(project) {
+        if (activeSeries !== "all" && project.series !== activeSeries) return false;
+        if (activeType !== "all" && !project.types.includes(activeType)) return false;
+        if (query) {
+          const haystack = [
+            project.name,
+            project.series,
+            project.desc,
+            project.keywords || "",
+          ]
+            .join(" ")
+            .toLowerCase();
+          if (!haystack.includes(query)) return false;
+        }
+        return true;
+      }
+
+      function renderSeriesPills() {
+        const pills = [
+          `<button class="filter-pill is-active" type="button" data-series="all" aria-pressed="true">All</button>`,
+          ...SERIES.map(
+            (s) =>
+              `<button class="filter-pill" type="button" data-series="${escapeHtml(s.id)}" aria-pressed="false">${escapeHtml(s.label)}</button>`
+          ),
+        ];
+        seriesContainer.innerHTML = pills.join("");
+      }
+
+      function syncFilterPills() {
+        seriesContainer.querySelectorAll(".filter-pill").forEach((btn) => {
+          const active = btn.dataset.series === activeSeries;
+          btn.classList.toggle("is-active", active);
+          btn.setAttribute("aria-pressed", active ? "true" : "false");
+        });
+        typeContainer.querySelectorAll(".filter-pill").forEach((btn) => {
+          const active = btn.dataset.type === activeType;
+          btn.classList.toggle("is-active", active);
+          btn.setAttribute("aria-pressed", active ? "true" : "false");
+        });
+      }
+
+      function renderCatalog() {
+        const filtered = PROJECTS.filter(matchesProject);
+        const autoExpand = Boolean(query) || activeSeries !== "all" || activeType !== "all";
+        const sectionsHtml = SERIES.map((series) => {
+          const items = filtered.filter((p) => p.series === series.id);
+          if (!items.length) return "";
+          const isOpen = autoExpand || expandedSeries.has(series.id);
+          return `
+            <details class="series-group" data-series-group="${escapeHtml(series.id)}"${isOpen ? " open" : ""}>
+              <summary class="series-group-head">
+                <div class="series-group-meta">
+                  <h3 class="series-group-title">${escapeHtml(series.label)}<span class="accent-orange">.</span></h3>
+                  <span class="series-group-note">${escapeHtml(series.note)}</span>
+                </div>
+                <div class="series-group-right">
+                  <span class="series-group-count">${items.length}</span>
+                  <svg class="series-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+              </summary>
+              <div class="proj-grid">
+                ${items.map(renderCard).join("")}
+              </div>
+            </details>
+          `;
+        })
+          .filter(Boolean)
+          .join("");
+
+        groupsEl.innerHTML = sectionsHtml;
+        groupsEl.querySelectorAll(".series-group").forEach((detailsEl) => {
+          detailsEl.addEventListener("toggle", () => {
+            if (autoExpand) return;
+            const id = detailsEl.dataset.seriesGroup;
+            if (detailsEl.open) expandedSeries.add(id);
+            else expandedSeries.delete(id);
+          });
+        });
+
+        emptyEl.hidden = filtered.length > 0;
+        countEl.textContent =
+          filtered.length === PROJECTS.length
+            ? `${PROJECTS.length} projects`
+            : `Showing ${filtered.length} of ${PROJECTS.length}`;
+      }
+
+      seriesContainer.addEventListener("click", (e) => {
+        const btn = e.target.closest(".filter-pill[data-series]");
+        if (!btn) return;
+        activeSeries = btn.dataset.series;
+        syncFilterPills();
+        renderCatalog();
+      });
+
+      typeContainer.addEventListener("click", (e) => {
+        const btn = e.target.closest(".filter-pill[data-type]");
+        if (!btn) return;
+        activeType = btn.dataset.type;
+        syncFilterPills();
+        renderCatalog();
+      });
+
+      searchInput.addEventListener("input", () => {
+        query = searchInput.value.trim().toLowerCase();
+        renderCatalog();
+      });
+
+      resetBtn.addEventListener("click", () => {
+        activeSeries = "all";
+        activeType = "all";
+        query = "";
+        searchInput.value = "";
+        syncFilterPills();
+        renderCatalog();
+      });
+
+      // Top Build / Code cards can pre-filter the catalog smoothly
+      document.querySelectorAll("[data-preset-focus]").forEach((card) => {
+        card.addEventListener("click", () => {
+          activeSeries = "all";
+          activeType = card.dataset.presetFocus;
+          query = "";
+          searchInput.value = "";
+          syncFilterPills();
+          renderCatalog();
+        });
+      });
+
+      renderSeriesPills();
+      renderCatalog();
+
+      // Header dropdown (click + Escape support)
+      const dropdown = document.querySelector("[data-dropdown]");
+      const trigger = dropdown ? dropdown.querySelector(".nav-dropdown-trigger") : null;
+      if (dropdown && trigger) {
+        const close = () => {
+          dropdown.classList.remove("is-open");
+          trigger.setAttribute("aria-expanded", "false");
+        };
+        trigger.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const open = !dropdown.classList.contains("is-open");
+          dropdown.classList.toggle("is-open", open);
+          trigger.setAttribute("aria-expanded", open ? "true" : "false");
+        });
+        document.addEventListener("click", (e) => {
+          if (!dropdown.contains(e.target)) close();
+        });
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") close();
+        });
+      }
+
+      // Floating back-to-top button
+      const toTop = document.querySelector(".to-top");
+      if (toTop) {
+        const update = () => toTop.classList.toggle("is-visible", window.scrollY > 240);
+        window.addEventListener("scroll", update, { passive: true });
+        update();
+        toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+      }
+    })();
+  </script>
 </body>
 
 </html>
