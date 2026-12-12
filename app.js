@@ -150,10 +150,10 @@
     });
   }
 
-  // Hero featured project switcher (smooth horizontal slide + sliding orange tab indicator)
+  // Hero featured NX-Series stage (crossfade + animated PCB traces + synced progress bar)
   const showcase = document.querySelector(".hero-showcase");
   if (showcase) {
-    const track = showcase.querySelector(".showcase-track");
+    const SLIDE_DURATION = 7200;
     const slides = Array.from(showcase.querySelectorAll(".showcase-slide"));
     const tabs = Array.from(showcase.querySelectorAll(".showcase-tab"));
     const tabIndicator = showcase.querySelector(".showcase-indicator");
@@ -161,6 +161,11 @@
     let current = 0;
     let paused = false;
     let timer = null;
+    let startedAt = 0;
+    let remainingMs = SLIDE_DURATION;
+    let revealRaf = null;
+
+    showcase.style.setProperty("--slide-duration", `${SLIDE_DURATION}ms`);
 
     function moveShowcaseIndicator(activeTab, animate = true) {
       if (!activeTab || !tabIndicator) return;
@@ -180,50 +185,111 @@
       }
     }
 
+    function clearTimer() {
+      if (timer !== null) {
+        window.clearTimeout(timer);
+        timer = null;
+      }
+    }
+
+    function scheduleNext() {
+      clearTimer();
+      if (paused || document.hidden) return;
+      startedAt = performance.now();
+      timer = window.setTimeout(() => {
+        showSlide(current + 1);
+      }, remainingMs);
+    }
+
+    function restartProgress() {
+      showcase.classList.remove("is-running");
+      void showcase.offsetWidth;
+      showcase.classList.add("is-running");
+    }
+
     function showSlide(index, { animateIndicator = true } = {}) {
       current = (index + slides.length) % slides.length;
-      if (track) {
-        track.style.transform = `translate3d(-${current * 100}%, 0, 0)`;
+      if (revealRaf !== null) {
+        cancelAnimationFrame(revealRaf);
+        revealRaf = null;
       }
+
+      // Reset all slides first so page load, re-clicks, and past slides always replay draw-in
+      slides.forEach((slide, i) => {
+        slide.classList.remove("is-active");
+        slide.setAttribute("aria-hidden", i === current ? "false" : "true");
+      });
+
       tabs.forEach((t, i) => {
         const active = i === current;
         t.classList.toggle("is-active", active);
         t.setAttribute("aria-selected", active ? "true" : "false");
       });
       moveShowcaseIndicator(tabs[current], animateIndicator);
-    }
 
-    function startTimer() {
-      stopTimer();
-      if (!paused) {
-        timer = window.setInterval(() => showSlide(current + 1), 5000);
-      }
-    }
+      const targetSlide = slides[current];
+      void targetSlide.offsetWidth;
 
-    function stopTimer() {
-      if (timer !== null) {
-        window.clearInterval(timer);
-        timer = null;
-      }
+      revealRaf = requestAnimationFrame(() => {
+        targetSlide.classList.add("is-active");
+        revealRaf = null;
+      });
+
+      remainingMs = SLIDE_DURATION;
+      restartProgress();
+      scheduleNext();
     }
 
     tabs.forEach((tab) => {
       tab.addEventListener("click", () => {
         showSlide(Number(tab.dataset.slideTo));
-        startTimer();
       });
     });
+
+    // Interactive Ignion <-> U.FL switch on NX-Edge (also controls which antenna emits Wi-Fi waves)
+    const rfToggle = showcase.querySelector("[data-rf-toggle]");
+    if (rfToggle) {
+      const edgeSlide = rfToggle.closest(".showcase-slide");
+      rfToggle.addEventListener("click", () => {
+        if (!edgeSlide) return;
+        const currentMode = edgeSlide.dataset.rfMode;
+        const nextMode = currentMode === "ufl" ? "ignion" : "ufl";
+        edgeSlide.dataset.rfMode = nextMode;
+      });
+    }
 
     if (toggleBtn) {
       toggleBtn.addEventListener("click", () => {
         paused = !paused;
+        showcase.classList.toggle("is-paused", paused);
         toggleBtn.textContent = paused ? ">" : "II";
-        toggleBtn.setAttribute("aria-label", paused ? "Resume auto-scroll" : "Pause auto-scroll");
+        toggleBtn.setAttribute(
+          "aria-label",
+          paused ? "Resume animations and slideshow" : "Pause animations and slideshow"
+        );
+        toggleBtn.setAttribute("aria-pressed", paused ? "true" : "false");
         toggleBtn.title = paused ? "Play" : "Pause";
-        if (paused) stopTimer();
-        else startTimer();
+        if (paused) {
+          if (timer !== null) {
+            remainingMs = Math.max(250, remainingMs - (performance.now() - startedAt));
+            clearTimer();
+          }
+        } else {
+          scheduleNext();
+        }
       });
     }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        if (timer !== null) {
+          remainingMs = Math.max(250, remainingMs - (performance.now() - startedAt));
+          clearTimer();
+        }
+      } else if (!paused) {
+        scheduleNext();
+      }
+    });
 
     window.addEventListener("resize", () => {
       moveShowcaseIndicator(tabs[current], false);
@@ -231,15 +297,17 @@
 
     window.addEventListener("hashchange", () => {
       if (getRouteFromHash() === "home") {
-        requestAnimationFrame(() => moveShowcaseIndicator(tabs[current], false));
+        requestAnimationFrame(() => showSlide(current, { animateIndicator: false }));
       }
     });
 
-    showSlide(0, { animateIndicator: false });
+    // Trigger initial startup draw-in cleanly after first paint
+    requestAnimationFrame(() => {
+      showSlide(0, { animateIndicator: false });
+    });
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(() => moveShowcaseIndicator(tabs[current], false));
     }
-    startTimer();
   }
 
   window.addEventListener("hashchange", () => {

@@ -61,48 +61,268 @@
             </p>
           </div>
           <div class="hero-visual">
-            <div class="hero-showcase" aria-label="Featured projects">
+            <div class="hero-showcase" aria-label="Featured NX-Series projects">
               <div class="showcase-viewport">
-                <div class="showcase-track">
-                  <article class="showcase-slide" data-slide="0">
-                    <span class="showcase-series">NX-Series</span>
-                    <h2 class="showcase-title">NX-Edge</h2>
-                    <div class="showcase-media">
-                      <img src="assets/images/nx-edge-top.png" alt="NX-Edge top PCB render" />
+                <div class="showcase-stage">
+                  <!-- SLIDE 0: NX-Edge -->
+                  <article class="showcase-slide" data-slide="0" aria-hidden="false">
+                    <div class="showcase-head">
+                      <span class="showcase-series">NX-Series</span>
+                      <h2 class="showcase-title">
+                        <a href="NX-Series/nx-edge.html">NX-Edge</a>
+                      </h2>
                     </div>
-                    <p class="showcase-caption">M.2 2260 modular hardware for props and embedded builds.</p>
+
+                    <div class="showcase-canvas">
+                      <!-- Background Wi-Fi RF wavefronts emitting from the active antenna -->
+                      <svg class="showcase-rf-waves" viewBox="0 0 600 350" aria-hidden="true" focusable="false">
+                        <g class="rf-emitter rf-emitter-ignion">
+                          <circle class="rf-source-glow" cx="448" cy="126" r="6" />
+                          <circle class="rf-wave" style="--wd:0s" cx="448" cy="126" r="560" />
+                          <circle class="rf-wave" style="--wd:-1.1s" cx="448" cy="126" r="560" />
+                          <circle class="rf-wave" style="--wd:-2.2s" cx="448" cy="126" r="560" />
+                        </g>
+                        <g class="rf-emitter rf-emitter-ufl">
+                          <circle class="rf-source-glow" cx="442" cy="157" r="6" />
+                          <circle class="rf-wave rf-wave--wide" style="--wd:0s" cx="442" cy="157" r="820" />
+                          <circle class="rf-wave rf-wave--wide" style="--wd:-1.1s" cx="442" cy="157" r="820" />
+                          <circle class="rf-wave rf-wave--wide" style="--wd:-2.2s" cx="442" cy="157" r="820" />
+                        </g>
+                      </svg>
+
+                      <svg class="showcase-traces" viewBox="0 0 600 350" aria-hidden="true" focusable="false">
+                        <!-- Top-left: BNO085 9-DOF IMU -->
+                        <path class="trace-line" style="--d:0.16s" pathLength="100" d="M 273 158 L 210 50 L 92 50" />
+                        <circle class="trace-dot" style="--d:0.10s" cx="273" cy="158" r="3.5" />
+                        <circle class="trace-pulse" style="--d:0.10s" cx="273" cy="158" r="7" />
+
+                        <!-- Top-right: BGS12WN6 Dual RF Switch (Ignion + U.FL) -->
+                        <path class="trace-line" style="--d:0.26s" pathLength="100" d="M 428 143 L 468 50 L 538 50" />
+                        <circle class="trace-dot" style="--d:0.20s" cx="428" cy="143" r="3.5" />
+                        <circle class="trace-pulse" style="--d:0.20s" cx="428" cy="143" r="7" />
+
+                        <!-- Bottom-left: MAX98357A 3.2W I2S Audio Amplifier -->
+                        <path class="trace-line" style="--d:0.36s" pathLength="100" d="M 189 202 L 152 298 L 88 298" />
+                        <circle class="trace-dot" style="--d:0.30s" cx="189" cy="202" r="3.5" />
+                        <circle class="trace-pulse" style="--d:0.30s" cx="189" cy="202" r="7" />
+
+                        <!-- Bottom-right: 45-deg ESP32-S3FN8 -->
+                        <path class="trace-line" style="--d:0.46s" pathLength="100" d="M 372 157 L 416 298 L 516 298" />
+                        <circle class="trace-dot" style="--d:0.40s" cx="372" cy="157" r="3.5" />
+                        <circle class="trace-pulse" style="--d:0.40s" cx="372" cy="157" r="7" />
+                      </svg>
+
+                      <a class="showcase-board" href="NX-Series/nx-edge.html" aria-label="View NX-Edge specsheet">
+                        <img src="assets/images/nx-edge-top.png" alt="NX-Edge top PCB render" />
+                      </a>
+
+                      <div class="callout callout-tl" style="--cd:0.34s">
+                        <div class="callout-title">9-DOF IMU</div>
+                        <div class="callout-sub">BNO085 motion fusion</div>
+                      </div>
+
+                      <div class="callout callout-tr" style="--cd:0.44s">
+                        <div class="callout-title">Dual RF Switch</div>
+                        <button class="widget-rf" type="button" data-rf-toggle aria-label="Toggle active RF antenna between Ignion and U.FL" title="Click to switch antenna">
+                          <span class="rf-opt rf-onboard">Ignion</span>
+                          <span class="rf-track"><span class="rf-thumb"></span></span>
+                          <span class="rf-opt rf-ext">U.FL</span>
+                        </button>
+                      </div>
+
+                      <div class="callout callout-bl" style="--cd:0.54s">
+                        <div class="callout-title">3.2W I2S Audio</div>
+                        <div class="widget-audio" aria-hidden="true">
+                          <span class="audio-bars"><i></i><i></i><i></i><i></i><i></i></span>
+                          <span class="audio-label">MAX98357A</span>
+                        </div>
+                      </div>
+
+                      <div class="callout callout-br" style="--cd:0.64s">
+                        <div class="callout-title">ESP32-S3</div>
+                        <div class="callout-sub">8 MB Flash &middot; 8 MB PSRAM</div>
+                      </div>
+                    </div>
+
+                    <p class="showcase-caption">Modular M.2 2260 blade for props &amp; embedded builds.</p>
                   </article>
 
-                  <article class="showcase-slide" data-slide="1">
-                    <span class="showcase-series">NX-Series</span>
-                    <h2 class="showcase-title">NX-ISD</h2>
-                    <div class="showcase-media">
-                      <img src="assets/images/nx-isd-top.png" alt="NX-ISD top PCB render" />
+                  <!-- SLIDE 1: NX-ISD -->
+                  <article class="showcase-slide" data-slide="1" aria-hidden="true">
+                    <div class="showcase-head">
+                      <span class="showcase-series">NX-Series</span>
+                      <h2 class="showcase-title">
+                        <a href="NX-Series/nx-isd.html">NX-ISD</a>
+                      </h2>
                     </div>
-                    <p class="showcase-caption">Custom smart watch PCB pushing the Artemis concept further.</p>
+
+                    <div class="showcase-canvas">
+                      <!-- Background Wi-Fi/BLE RF wavefronts emitting from the WROOM meander antenna -->
+                      <svg class="showcase-rf-waves" viewBox="0 0 600 350" aria-hidden="true" focusable="false">
+                        <g class="rf-emitter rf-emitter-always">
+                          <circle class="rf-source-glow" cx="214" cy="100" r="6" />
+                          <circle class="rf-wave" style="--wd:0s" cx="214" cy="100" r="680" />
+                          <circle class="rf-wave" style="--wd:-1.2s" cx="214" cy="100" r="680" />
+                          <circle class="rf-wave" style="--wd:-2.4s" cx="214" cy="100" r="680" />
+                        </g>
+                      </svg>
+
+                      <svg class="showcase-traces" viewBox="0 0 600 350" aria-hidden="true" focusable="false">
+                        <!-- Top-left: BNO085 9-DOF IMU -->
+                        <path class="trace-line" style="--d:0.14s" pathLength="100" d="M 272 154 L 214 50 L 92 50" />
+                        <circle class="trace-dot" style="--d:0.08s" cx="272" cy="154" r="3.5" />
+                        <circle class="trace-pulse" style="--d:0.08s" cx="272" cy="154" r="7" />
+
+                        <!-- Top-right: BME680 Environmental Sensor -->
+                        <path class="trace-line" style="--d:0.24s" pathLength="100" d="M 407 143 L 448 50 L 538 50" />
+                        <circle class="trace-dot" style="--d:0.18s" cx="407" cy="143" r="3.5" />
+                        <circle class="trace-pulse" style="--d:0.18s" cx="407" cy="143" r="7" />
+
+                        <!-- Middle-right: OPT3001 Ambient Lux Sensor -->
+                        <path class="trace-line" style="--d:0.34s" pathLength="100" d="M 409 177 L 488 177" />
+                        <circle class="trace-dot" style="--d:0.28s" cx="409" cy="177" r="3.5" />
+                        <circle class="trace-pulse" style="--d:0.28s" cx="409" cy="177" r="7" />
+
+                        <!-- Bottom-left: 4x4 NeoPixel Matrix -->
+                        <path class="trace-line" style="--d:0.42s" pathLength="100" d="M 229 225 L 194 298 L 96 298" />
+                        <circle class="trace-dot" style="--d:0.36s" cx="229" cy="225" r="3.5" />
+                        <circle class="trace-pulse" style="--d:0.36s" cx="229" cy="225" r="7" />
+
+                        <!-- Bottom-right: MAX30102 Optical PPG -->
+                        <path class="trace-line" style="--d:0.50s" pathLength="100" d="M 405 222 L 442 298 L 530 298" />
+                        <circle class="trace-dot" style="--d:0.44s" cx="405" cy="222" r="3.5" />
+                        <circle class="trace-pulse" style="--d:0.44s" cx="405" cy="222" r="7" />
+                      </svg>
+
+                      <a class="showcase-board showcase-board--isd" href="NX-Series/nx-isd.html" aria-label="View NX-ISD specsheet">
+                        <img src="assets/images/nx-isd-top.png" alt="NX-ISD v1.4 top PCB render" />
+                      </a>
+
+                      <div class="callout callout-tl" style="--cd:0.30s">
+                        <div class="callout-title">BNO085</div>
+                        <div class="callout-sub">9-DOF IMU</div>
+                      </div>
+
+                      <div class="callout callout-tr" style="--cd:0.40s">
+                        <div class="callout-title">BME680</div>
+                        <div class="callout-sub">Temp &middot; Pressure &middot; IAQ</div>
+                      </div>
+
+                      <div class="callout callout-mr" style="--cd:0.48s">
+                        <div class="callout-title">OPT3001</div>
+                        <div class="callout-sub">Ambient Lux</div>
+                      </div>
+
+                      <div class="callout callout-bl" style="--cd:0.56s">
+                        <div class="callout-title">4&times;4 NeoPixels</div>
+                        <div class="widget-matrix" aria-hidden="true">
+                          <i></i><i></i><i></i><i></i>
+                          <i></i><i></i><i></i><i></i>
+                          <i></i><i></i><i></i><i></i>
+                          <i></i><i></i><i></i><i></i>
+                        </div>
+                      </div>
+
+                      <div class="callout callout-br" style="--cd:0.64s">
+                        <div class="callout-title">MAX30102</div>
+                        <div class="widget-ecg" aria-hidden="true">
+                          <svg viewBox="0 0 110 24" fill="none">
+                            <path class="ecg-ghost" d="M 0 13 L 22 13 L 29 13 L 34 4 L 40 21 L 46 8 L 51 13 L 76 13 L 82 6 L 87 19 L 92 10 L 96 13 L 110 13" />
+                            <path class="ecg-live" pathLength="100" d="M 0 13 L 22 13 L 29 13 L 34 4 L 40 21 L 46 8 L 51 13 L 76 13 L 82 6 L 87 19 L 92 10 L 96 13 L 110 13" />
+                          </svg>
+                        </div>
+                      </div>
+                    </div>
+
+                    <p class="showcase-caption">Multi-sensor field watch running ISD-Core.</p>
                   </article>
 
-                  <article class="showcase-slide" data-slide="2">
-                    <span class="showcase-series">Tool</span>
-                    <h2 class="showcase-title">Pad-Avan</h2>
-                    <div class="showcase-media showcase-specs">
-                      <span>ESP32-S3</span>
-                      <span>6 Buttons &middot; 2 Encoders</span>
-                      <span>128&times;32 OLED &middot; Avalonia App</span>
+                  <!-- SLIDE 2: NX-Uplink -->
+                  <article class="showcase-slide" data-slide="2" aria-hidden="true">
+                    <div class="showcase-head">
+                      <span class="showcase-series">NX-Series</span>
+                      <h2 class="showcase-title">
+                        <a href="NX-Series/nx-uplink.html">NX-Uplink</a>
+                      </h2>
                     </div>
-                    <p class="showcase-caption">Customizable macro pad with live desktop layer configuration.</p>
+
+                    <div class="showcase-canvas showcase-canvas--square">
+                      <!-- Background BLE RF wavefronts emitting from the NX-Uplink icon -->
+                      <svg class="showcase-rf-waves" viewBox="0 0 600 350" aria-hidden="true" focusable="false">
+                        <g class="rf-emitter rf-emitter-always">
+                          <circle class="rf-wave" style="--wd:0s" cx="300" cy="175" r="660" />
+                          <circle class="rf-wave" style="--wd:-1.2s" cx="300" cy="175" r="660" />
+                          <circle class="rf-wave" style="--wd:-2.4s" cx="300" cy="175" r="660" />
+                        </g>
+                      </svg>
+
+                      <svg class="showcase-traces" viewBox="0 0 600 350" aria-hidden="true" focusable="false">
+                        <!-- Top-left: BLE Fleet Link -->
+                        <path class="trace-line" style="--d:0.16s" pathLength="100" d="M 230 124 L 194 50 L 96 50" />
+                        <circle class="trace-dot" style="--d:0.10s" cx="230" cy="124" r="3.5" />
+                        <circle class="trace-pulse" style="--d:0.10s" cx="230" cy="124" r="7" />
+
+                        <!-- Top-right: Subsystem Hub -->
+                        <path class="trace-line" style="--d:0.26s" pathLength="100" d="M 370 124 L 406 50 L 520 50" />
+                        <circle class="trace-dot" style="--d:0.20s" cx="370" cy="124" r="3.5" />
+                        <circle class="trace-pulse" style="--d:0.20s" cx="370" cy="124" r="7" />
+
+                        <!-- Bottom-left: Native Kotlin + Compose -->
+                        <path class="trace-line" style="--d:0.36s" pathLength="100" d="M 230 226 L 194 298 L 108 298" />
+                        <circle class="trace-dot" style="--d:0.30s" cx="230" cy="226" r="3.5" />
+                        <circle class="trace-pulse" style="--d:0.30s" cx="230" cy="226" r="7" />
+
+                        <!-- Bottom-right: Foldable & Telemetry -->
+                        <path class="trace-line" style="--d:0.46s" pathLength="100" d="M 370 226 L 406 298 L 520 298" />
+                        <circle class="trace-dot" style="--d:0.40s" cx="370" cy="226" r="3.5" />
+                        <circle class="trace-pulse" style="--d:0.40s" cx="370" cy="226" r="7" />
+                      </svg>
+
+                      <a class="showcase-board showcase-board--icon" href="NX-Series/nx-uplink.html" aria-label="View NX-Uplink specsheet">
+                        <img src="assets/images/nx-uplink-logo.png" alt="NX-Uplink Android companion app icon" />
+                      </a>
+
+                      <div class="callout callout-tl" style="--cd:0.34s">
+                        <div class="callout-title">BLE Bridge</div>
+                        <div class="widget-ble" aria-hidden="true">
+                          <span class="ble-waves"><i></i><i></i><i></i></span>
+                          <span>GATT</span>
+                        </div>
+                      </div>
+
+                      <div class="callout callout-tr" style="--cd:0.44s">
+                        <div class="callout-title">5 Subsystems</div>
+                        <div class="callout-sub">Power &middot; RTC &middot; Matrix &middot; Health</div>
+                      </div>
+
+                      <div class="callout callout-bl" style="--cd:0.54s">
+                        <div class="callout-title">Kotlin + Compose</div>
+                        <div class="callout-sub">Android 8+ &middot; GPLv3</div>
+                      </div>
+
+                      <div class="callout callout-br" style="--cd:0.64s">
+                        <div class="callout-title">Foldable Ready</div>
+                        <div class="widget-nodes" aria-hidden="true">
+                          <i></i><i></i><i></i><i></i><i></i>
+                        </div>
+                      </div>
+                    </div>
+
+                    <p class="showcase-caption">Native Android companion app for the NX ecosystem.</p>
                   </article>
                 </div>
               </div>
 
               <div class="showcase-controls">
-                <div class="showcase-tabs" role="tablist" aria-label="Select featured project">
+                <div class="showcase-tabs" role="tablist" aria-label="Select featured NX project">
                   <button class="showcase-tab is-active" type="button" role="tab" aria-selected="true" data-slide-to="0">NX-Edge</button>
                   <button class="showcase-tab" type="button" role="tab" aria-selected="false" data-slide-to="1">NX-ISD</button>
-                  <button class="showcase-tab" type="button" role="tab" aria-selected="false" data-slide-to="2">Pad-Avan</button>
-                  <span class="showcase-indicator" aria-hidden="true"></span>
+                  <button class="showcase-tab" type="button" role="tab" aria-selected="false" data-slide-to="2">NX-Uplink</button>
+                  <span class="showcase-indicator" aria-hidden="true">
+                    <span class="showcase-progress"></span>
+                  </span>
                 </div>
-                <button class="showcase-toggle" type="button" aria-label="Pause auto-scroll" title="Pause">II</button>
+                <button class="showcase-toggle" type="button" aria-label="Pause animations and slideshow" aria-pressed="false" title="Pause">II</button>
               </div>
             </div>
           </div>

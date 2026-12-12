@@ -8,6 +8,10 @@
   --muted: #7c8fa6;
   --accent: #6cb4ff;
   --orange: #ff7a2f;
+  --trace-rgb: 255, 122, 47;
+  --trace: var(--orange);
+  --trace-soft: rgba(var(--trace-rgb), 0.22);
+  --trace-glow: rgba(var(--trace-rgb), 0.45);
   --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -324,21 +328,30 @@ header {
 
 /* Hero */
 .hero-band {
-  padding-block: clamp(3.75rem, 8vh, 5.25rem) clamp(4rem, 9vh, 6.5rem);
+  position: relative;
+  padding-block: clamp(3.5rem, 7vh, 5rem) clamp(3.75rem, 8vh, 6rem);
+  overflow: clip;
 }
 
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.25fr);
-  gap: clamp(2.5rem, 5vw, 4.5rem);
-  align-items: start;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.32fr);
+  gap: clamp(2.25rem, 4.5vw, 4rem);
+  align-items: center;
 }
 
 .hero-copy {
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 1.25rem;
+}
+
+.hero-visual {
+  position: relative;
+  z-index: 1;
 }
 
 .hero-bar {
@@ -364,30 +377,50 @@ header {
   max-width: 42ch;
 }
 
-/* Hero Featured Showcase (floats directly on the blueprint grid, no card box) */
+/* Hero Featured Showcase (interactive animated PCB callout stage) */
 .hero-showcase {
+  --slide-duration: 7200ms;
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: 0.95rem;
 }
 
 .showcase-viewport {
-  overflow: hidden;
+  position: relative;
   width: 100%;
+  overflow: visible;
 }
 
-.showcase-track {
-  display: flex;
-  transition: transform 0.55s var(--ease);
-  will-change: transform;
+/* Overlapping grid stage for smooth crossfade & staggered diagram entry */
+.showcase-stage {
+  position: relative;
+  z-index: 1;
+  display: grid;
 }
 
 .showcase-slide {
-  flex: 0 0 100%;
-  min-width: 100%;
+  grid-area: 1 / 1;
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
+  gap: 0.65rem;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.36s var(--ease), visibility 0s linear 0.36s;
+}
+
+.showcase-slide.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 0.56s var(--ease), visibility 0s linear 0s;
+}
+
+.showcase-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.14rem;
 }
 
 .showcase-series {
@@ -396,47 +429,701 @@ header {
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--orange);
+  color: var(--trace);
 }
 
 .showcase-title {
   font-family: var(--mono);
-  font-size: 1.75rem;
+  font-size: 1.7rem;
   font-weight: 600;
-  color: var(--text);
+  line-height: 1.15;
+  color: #ffffff;
 }
 
-.showcase-media {
-  flex: 1;
+.showcase-title a {
+  color: #ffffff;
+  text-decoration: none;
+  transition: color 0.18s ease;
+}
+
+.showcase-title a:hover {
+  color: var(--trace);
+  text-decoration: none;
+}
+
+/* Precision 600x350 diagram canvas matching SVG viewBox */
+.showcase-canvas {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 600 / 350;
+  margin-block: 0.2rem;
+}
+
+/* Purposeful Wi-Fi / BLE RF wavefronts radiating from the physical antenna across the hero band */
+.showcase-rf-waves {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: visible;
+}
+
+.rf-emitter {
+  opacity: 0;
+  transition: opacity 0.45s var(--ease);
+}
+
+.showcase-slide.is-active .rf-emitter-always {
+  opacity: 1;
+}
+
+/* Auto-synced with the Ignion <-> U.FL slider cycle (6s) */
+.showcase-slide.is-active .rf-emitter-ignion {
+  animation: rfEmitterA 6s ease-in-out infinite;
+}
+
+.showcase-slide.is-active .rf-emitter-ufl {
+  animation: rfEmitterB 6s ease-in-out infinite;
+}
+
+/* Manual override when user clicks the Ignion / U.FL switch */
+.showcase-slide[data-rf-mode="ignion"].is-active .rf-emitter-ignion {
+  animation: none;
+  opacity: 1;
+}
+
+.showcase-slide[data-rf-mode="ignion"].is-active .rf-emitter-ufl {
+  animation: none;
+  opacity: 0;
+}
+
+.showcase-slide[data-rf-mode="ufl"].is-active .rf-emitter-ignion {
+  animation: none;
+  opacity: 0;
+}
+
+.showcase-slide[data-rf-mode="ufl"].is-active .rf-emitter-ufl {
+  animation: none;
+  opacity: 1;
+}
+
+.rf-source-glow {
+  fill: var(--trace);
+  opacity: 0.35;
+  filter: blur(4px);
+}
+
+.rf-wave {
+  fill: none;
+  stroke: var(--trace);
+  stroke-width: 1.15;
+  vector-effect: non-scaling-stroke;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.showcase-slide.is-active .rf-wave {
+  animation: rfWaveExpand 3.3s cubic-bezier(0.18, 0.62, 0.32, 1) var(--wd, 0s) infinite;
+}
+
+.showcase-slide.is-active .rf-wave--wide {
+  animation-name: rfWaveExpandWide;
+}
+
+@keyframes rfWaveExpand {
+  0% {
+    transform: scale(0.03);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.24;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+@keyframes rfWaveExpandWide {
+  0% {
+    transform: scale(0.02);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.3;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+@keyframes rfEmitterA {
+  0%, 44%, 98%, 100% {
+    opacity: 1;
+  }
+  49%, 94% {
+    opacity: 0;
+  }
+}
+
+@keyframes rfEmitterB {
+  0%, 44%, 98%, 100% {
+    opacity: 0;
+  }
+  49%, 94% {
+    opacity: 1;
+  }
+}
+
+.showcase-traces {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 3;
+  overflow: visible;
+}
+
+.trace-line {
+  fill: none;
+  stroke: var(--trace);
+  stroke-width: 1.45;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  opacity: 0;
+  filter: drop-shadow(0 0 4px rgba(var(--trace-rgb), 0.45));
+  transition: none;
+}
+
+.showcase-slide.is-active .trace-line {
+  stroke-dashoffset: 0;
+  opacity: 0.92;
+  transition:
+    stroke-dashoffset 0.95s var(--ease) var(--d, 0.16s),
+    opacity 0.3s ease var(--d, 0.16s);
+}
+
+.trace-dot {
+  fill: var(--trace);
+  stroke: #0b111a;
+  stroke-width: 1.5;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0.2);
+  transition: none;
+}
+
+.showcase-slide.is-active .trace-dot {
+  opacity: 1;
+  transform: scale(1);
+  transition:
+    opacity 0.32s ease var(--d, 0.10s),
+    transform 0.46s var(--ease) var(--d, 0.10s);
+}
+
+.trace-pulse {
+  fill: none;
+  stroke: var(--trace);
+  stroke-width: 1.1;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.showcase-slide.is-active .trace-pulse {
+  animation: padPing 2.8s ease-out var(--d, 0.2s) infinite;
+}
+
+@keyframes padPing {
+  0% {
+    transform: scale(0.5);
+    opacity: 0.78;
+  }
+  70%, 100% {
+    transform: scale(2.15);
+    opacity: 0;
+  }
+}
+
+/* Center PCB render / icon anchored to exact SVG coordinate box */
+.showcase-board {
+  position: absolute;
+  left: 20%;
+  top: 21.65%;
+  width: 60%;
+  height: 56.7%;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0.65rem 0;
-  min-height: 215px;
+  z-index: 2;
+  opacity: 0;
+  transform: translateY(12px) scale(0.95);
+  transition: none;
 }
 
-.showcase-media img {
+.showcase-board--isd {
+  left: 16%;
+  top: 22.6%;
+  width: 58%;
+  height: 54.8%;
+}
+
+.showcase-board--icon {
+  left: 37.17%;
+  top: 28%;
+  width: 25.66%;
+  height: 44%;
+}
+
+.showcase-slide.is-active .showcase-board {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition:
+    opacity 0.62s var(--ease),
+    transform 0.78s var(--ease);
+}
+
+.showcase-board img {
   display: block;
-  max-width: 100%;
-  max-height: 245px;
-  width: auto;
-  height: auto;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
-  border-radius: 6px;
-  filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.58));
+  border-radius: 8px;
+  filter: drop-shadow(0 16px 32px rgba(0, 0, 0, 0.65)) drop-shadow(0 0 22px rgba(var(--trace-rgb), 0.1));
+  transition: transform 0.35s var(--ease), filter 0.35s var(--ease);
 }
 
-.showcase-specs {
+.showcase-board:hover img {
+  transform: scale(1.025);
+  filter: drop-shadow(0 20px 38px rgba(0, 0, 0, 0.72)) drop-shadow(0 0 28px rgba(var(--trace-rgb), 0.24));
+}
+
+/* Crisp white annotated callouts around the PCB */
+.callout {
+  position: absolute;
+  z-index: 4;
+  max-width: 47%;
+  display: flex;
   flex-direction: column;
-  gap: 0.6rem;
+  gap: 0.18rem;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: none;
+}
+
+.showcase-slide.is-active .callout {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 0.56s var(--ease) var(--cd, 0.30s),
+    transform 0.62s var(--ease) var(--cd, 0.30s);
+}
+
+.callout-tl {
+  top: 0;
+  left: 0;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.callout-tr {
+  top: 0;
+  right: 0;
+  align-items: flex-end;
+  text-align: right;
+}
+
+.callout-mr {
+  top: 50%;
+  right: 0;
+  max-width: 20%;
+  align-items: flex-end;
+  text-align: right;
+  transform: translateY(calc(-50% + 7px));
+}
+
+.showcase-slide.is-active .callout-mr {
+  transform: translateY(-50%);
+}
+
+.callout-bl {
+  bottom: 0;
+  left: 0;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.callout-br {
+  bottom: 0;
+  right: 0;
+  align-items: flex-end;
+  text-align: right;
+}
+
+.callout-title {
+  font-family: var(--sans);
+  font-size: 0.84rem;
+  font-weight: 700;
+  line-height: 1.22;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+}
+
+.callout-sub {
   font-family: var(--mono);
-  font-size: 0.96rem;
-  color: var(--text);
+  font-size: 0.68rem;
+  line-height: 1.3;
+  color: rgba(240, 246, 255, 0.72);
+}
+
+/* ---- Live Hardware Micro-Widgets (PCB green + crisp white) ---- */
+
+/* 1. NX-Edge Dual RF Antenna Switch (Ignion <-> U.FL) */
+.widget-rf {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  margin-top: 0.28rem;
+  padding: 0.12rem 0.2rem;
+  margin-right: -0.2rem;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  transition: background 0.18s ease;
+}
+
+.widget-rf:hover {
+  background: rgba(var(--trace-rgb), 0.1);
+}
+
+.widget-rf:focus-visible {
+  outline: 2px solid var(--trace);
+  outline-offset: 2px;
+}
+
+.rf-opt {
+  color: rgba(255, 255, 255, 0.45);
+  transition: color 0.25s ease;
+}
+
+.showcase-slide.is-active .rf-onboard {
+  animation: rfLabelA 6s ease-in-out infinite;
+}
+
+.showcase-slide.is-active .rf-ext {
+  animation: rfLabelB 6s ease-in-out infinite;
+}
+
+.rf-track {
+  position: relative;
+  width: 44px;
+  height: 2px;
+  background: rgba(var(--trace-rgb), 0.28);
+  border-radius: 999px;
+}
+
+.rf-thumb {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--trace);
+  box-shadow: 0 0 8px var(--trace-glow);
+  transform: translate(0, -50%);
+  transition: transform 0.35s var(--ease);
+}
+
+.showcase-slide.is-active .rf-thumb {
+  animation: rfSlide 6s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+/* Manual click states for Dual RF Switch */
+.showcase-slide[data-rf-mode="ignion"].is-active .rf-thumb {
+  animation: none;
+  transform: translate(0, -50%);
+}
+
+.showcase-slide[data-rf-mode="ignion"].is-active .rf-onboard {
+  animation: none;
+  color: var(--trace);
+}
+
+.showcase-slide[data-rf-mode="ignion"].is-active .rf-ext {
+  animation: none;
+  color: rgba(255, 255, 255, 0.42);
+}
+
+.showcase-slide[data-rf-mode="ufl"].is-active .rf-thumb {
+  animation: none;
+  transform: translate(35px, -50%);
+}
+
+.showcase-slide[data-rf-mode="ufl"].is-active .rf-onboard {
+  animation: none;
+  color: rgba(255, 255, 255, 0.42);
+}
+
+.showcase-slide[data-rf-mode="ufl"].is-active .rf-ext {
+  animation: none;
+  color: var(--trace);
+}
+
+@keyframes rfSlide {
+  0%, 43% {
+    transform: translate(0, -50%);
+  }
+  50%, 93% {
+    transform: translate(35px, -50%);
+  }
+  100% {
+    transform: translate(0, -50%);
+  }
+}
+
+@keyframes rfLabelA {
+  0%, 44%, 98%, 100% {
+    color: var(--trace);
+  }
+  49%, 94% {
+    color: rgba(255, 255, 255, 0.42);
+  }
+}
+
+@keyframes rfLabelB {
+  0%, 44%, 98%, 100% {
+    color: rgba(255, 255, 255, 0.42);
+  }
+  49%, 94% {
+    color: var(--trace);
+  }
+}
+
+/* 2. NX-Edge Animated 3.2W I2S Audio Amp Bars */
+.widget-audio {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.24rem;
+}
+
+.audio-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2.5px;
+  height: 14px;
+}
+
+.audio-bars i {
+  display: block;
+  width: 2.5px;
+  height: 5px;
+  border-radius: 2px;
+  background: var(--trace);
+}
+
+.showcase-slide.is-active .audio-bars i:nth-child(1) { animation: audioBar 1.25s ease-in-out 0.00s infinite; }
+.showcase-slide.is-active .audio-bars i:nth-child(2) { animation: audioBar 1.25s ease-in-out 0.18s infinite; }
+.showcase-slide.is-active .audio-bars i:nth-child(3) { animation: audioBar 1.25s ease-in-out 0.36s infinite; }
+.showcase-slide.is-active .audio-bars i:nth-child(4) { animation: audioBar 1.25s ease-in-out 0.12s infinite; }
+.showcase-slide.is-active .audio-bars i:nth-child(5) { animation: audioBar 1.25s ease-in-out 0.28s infinite; }
+
+@keyframes audioBar {
+  0%, 100% {
+    height: 4px;
+    opacity: 0.45;
+  }
+  50% {
+    height: 14px;
+    opacity: 1;
+  }
+}
+
+.audio-label {
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  color: rgba(240, 246, 255, 0.72);
+}
+
+/* 3. NX-ISD Live 4x4 NeoPixel Matrix Mini-Grid */
+.widget-matrix {
+  display: grid;
+  grid-template-columns: repeat(4, 5px);
+  gap: 2.5px;
+  margin-top: 0.28rem;
+}
+
+.widget-matrix i {
+  display: block;
+  width: 5px;
+  height: 5px;
+  border-radius: 1px;
+  background: rgba(var(--trace-rgb), 0.18);
+}
+
+.showcase-slide.is-active .widget-matrix i {
+  animation: matrixWave 2.4s ease-in-out infinite;
+}
+
+/* Diagonal radar sweep across the 4x4 NeoPixel grid */
+.showcase-slide.is-active .widget-matrix i:nth-child(1) { animation-delay: 0.00s; }
+.showcase-slide.is-active .widget-matrix i:nth-child(2),
+.showcase-slide.is-active .widget-matrix i:nth-child(5) { animation-delay: 0.16s; }
+.showcase-slide.is-active .widget-matrix i:nth-child(3),
+.showcase-slide.is-active .widget-matrix i:nth-child(6),
+.showcase-slide.is-active .widget-matrix i:nth-child(9) { animation-delay: 0.32s; }
+.showcase-slide.is-active .widget-matrix i:nth-child(4),
+.showcase-slide.is-active .widget-matrix i:nth-child(7),
+.showcase-slide.is-active .widget-matrix i:nth-child(10),
+.showcase-slide.is-active .widget-matrix i:nth-child(13) { animation-delay: 0.48s; }
+.showcase-slide.is-active .widget-matrix i:nth-child(8),
+.showcase-slide.is-active .widget-matrix i:nth-child(11),
+.showcase-slide.is-active .widget-matrix i:nth-child(14) { animation-delay: 0.64s; }
+.showcase-slide.is-active .widget-matrix i:nth-child(12),
+.showcase-slide.is-active .widget-matrix i:nth-child(15) { animation-delay: 0.80s; }
+.showcase-slide.is-active .widget-matrix i:nth-child(16) { animation-delay: 0.96s; }
+
+@keyframes matrixWave {
+  0%, 100% {
+    background: rgba(var(--trace-rgb), 0.16);
+    box-shadow: none;
+  }
+  40% {
+    background: var(--trace);
+    box-shadow: 0 0 6px var(--trace-glow);
+  }
+}
+
+/* 7. NX-ISD Optical PPG / ECG Live Waveform */
+.widget-ecg {
+  width: 108px;
+  height: 22px;
+  margin-top: 0.2rem;
+}
+
+.widget-ecg svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.ecg-ghost {
+  stroke: rgba(var(--trace-rgb), 0.2);
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ecg-live {
+  stroke: var(--trace);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 28 100;
+  stroke-dashoffset: 128;
+  filter: drop-shadow(0 0 5px var(--trace-glow));
+}
+
+.showcase-slide.is-active .ecg-live {
+  animation: ecgSweep 2.4s linear infinite;
+}
+
+@keyframes ecgSweep {
+  from {
+    stroke-dashoffset: 128;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* 5. NX-Uplink BLE Signal Waves & Subsystem Nodes */
+.widget-ble {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36rem;
+  margin-top: 0.26rem;
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.ble-waves {
+  display: inline-flex;
+  align-items: center;
+  gap: 2.5px;
+}
+
+.ble-waves i {
+  display: block;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--trace);
+  opacity: 0.25;
+}
+
+.ble-waves i:nth-child(1) { height: 6px; }
+.ble-waves i:nth-child(2) { height: 10px; }
+.ble-waves i:nth-child(3) { height: 14px; }
+
+.showcase-slide.is-active .ble-waves i:nth-child(1) { animation: blePing 1.8s ease-in-out 0s infinite; }
+.showcase-slide.is-active .ble-waves i:nth-child(2) { animation: blePing 1.8s ease-in-out 0.25s infinite; }
+.showcase-slide.is-active .ble-waves i:nth-child(3) { animation: blePing 1.8s ease-in-out 0.5s infinite; }
+
+@keyframes blePing {
+  0%, 100% { opacity: 0.22; }
+  45% { opacity: 1; box-shadow: 0 0 6px var(--trace-glow); }
+}
+
+.widget-nodes {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 0.28rem;
+}
+
+.widget-nodes i {
+  display: block;
+  width: 8px;
+  height: 8px;
+  background: rgba(var(--trace-rgb), 0.24);
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+}
+
+.showcase-slide.is-active .widget-nodes i {
+  animation: hexGlow 2.6s ease-in-out infinite;
+}
+
+.showcase-slide.is-active .widget-nodes i:nth-child(2) { animation-delay: 0.25s; }
+.showcase-slide.is-active .widget-nodes i:nth-child(3) { animation-delay: 0.5s; }
+.showcase-slide.is-active .widget-nodes i:nth-child(4) { animation-delay: 0.75s; }
+.showcase-slide.is-active .widget-nodes i:nth-child(5) { animation-delay: 1s; }
+
+@keyframes hexGlow {
+  0%, 100% { background: rgba(var(--trace-rgb), 0.22); transform: scale(0.92); }
+  45% { background: var(--trace); transform: scale(1.12); }
 }
 
 .showcase-caption {
-  font-size: 0.96rem;
-  color: var(--muted);
+  font-size: 0.92rem;
+  color: rgba(240, 246, 255, 0.74);
+  text-align: center;
+  margin-top: 0.2rem;
 }
 
 .showcase-controls {
@@ -444,7 +1131,7 @@ header {
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  margin-top: 1.15rem;
+  margin-top: 0.35rem;
   padding-top: 0.25rem;
 }
 
@@ -472,17 +1159,17 @@ header {
 
 .showcase-tab:focus-visible,
 .showcase-toggle:focus-visible {
-  outline: 2px solid var(--orange);
+  outline: 2px solid var(--trace);
   outline-offset: 2px;
 }
 
 .showcase-tab:hover {
-  color: var(--text);
+  color: #ffffff;
   background: rgba(255, 255, 255, 0.05);
 }
 
 .showcase-tab.is-active {
-  color: var(--text);
+  color: #ffffff;
 }
 
 .showcase-indicator {
@@ -491,16 +1178,51 @@ header {
   top: 0;
   height: 2px;
   width: 0;
-  background: var(--orange);
+  background: rgba(var(--trace-rgb), 0.24);
   border-radius: 2px;
   pointer-events: none;
   opacity: 0;
+  overflow: hidden;
   transform: translate3d(0, 0, 0);
 }
 
 .showcase-indicator.is-ready {
   opacity: 1;
   transition: transform 0.35s var(--ease), width 0.35s var(--ease), top 0.35s var(--ease), opacity 0.18s ease;
+}
+
+.showcase-progress {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--trace);
+  box-shadow: 0 0 8px var(--trace-glow);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+.hero-showcase.is-running .showcase-progress {
+  animation: showcaseProgress var(--slide-duration) linear forwards;
+}
+
+/* Pause button freezes BOTH slideshow progress AND every animation in the showcase */
+.hero-showcase.is-paused,
+.hero-showcase.is-paused * {
+  animation-play-state: paused !important;
+}
+
+.hero-showcase.is-paused .showcase-toggle {
+  color: var(--trace);
+  border-color: var(--trace);
+}
+
+@keyframes showcaseProgress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
 }
 
 .showcase-toggle {
@@ -515,11 +1237,12 @@ header {
   width: 30px;
   height: 28px;
   cursor: pointer;
+  transition: color 0.18s ease, border-color 0.18s ease;
 }
 
 .showcase-toggle:hover {
-  color: var(--orange);
-  border-color: var(--orange);
+  color: var(--trace);
+  border-color: var(--trace);
 }
 
 /* Home Sections */
@@ -2093,6 +2816,62 @@ body.lightbox-lock {
   }
 }
 
+@media (max-width: 600px) {
+  .showcase-canvas {
+    aspect-ratio: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem 0.75rem;
+    padding-block: 0.5rem;
+  }
+
+  .showcase-traces,
+  .showcase-rf-waves {
+    display: none;
+  }
+
+  .showcase-board,
+  .showcase-board--isd,
+  .showcase-board--icon {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 100%;
+    height: auto;
+    grid-column: 1 / -1;
+    order: -1;
+    padding-block: 0.4rem;
+  }
+
+  .showcase-board img {
+    max-height: 175px;
+    width: auto;
+    margin-inline: auto;
+  }
+
+  .showcase-board--icon img {
+    max-height: 130px;
+  }
+
+  .callout,
+  .callout-mr,
+  .showcase-slide.is-active .callout-mr {
+    position: relative;
+    top: auto;
+    right: auto;
+    bottom: auto;
+    left: auto;
+    max-width: none;
+    align-items: flex-start;
+    text-align: left;
+    transform: none;
+    padding: 0.6rem 0.7rem;
+    border: 1px solid rgba(var(--trace-rgb), 0.2);
+    border-radius: 8px;
+    background: rgba(11, 17, 26, 0.65);
+  }
+}
+
 @media (max-width: 520px) {
   .lightbox-caption {
     display: none;
@@ -2109,8 +2888,38 @@ body.lightbox-lock {
   }
 
   .nav-indicator.is-ready,
-  .view.is-active {
-    transition: none;
-    animation: none;
+  .view.is-active,
+  .showcase-slide,
+  .showcase-board,
+  .trace-line,
+  .trace-dot,
+  .trace-pulse,
+  .rf-emitter,
+  .rf-wave,
+  .callout,
+  .rf-thumb,
+  .rf-opt,
+  .audio-bars i,
+  .widget-matrix i,
+  .ecg-live,
+  .ble-waves i,
+  .widget-nodes i,
+  .showcase-progress {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .showcase-slide.is-active .trace-line {
+    stroke-dashoffset: 0;
+    opacity: 0.9;
+  }
+
+  .showcase-slide.is-active .trace-dot {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .showcase-progress {
+    transform: scaleX(1);
   }
 }
